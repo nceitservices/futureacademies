@@ -163,7 +163,7 @@ html {
 
         .card {
             padding: 40px;
-            border: 1px solid #FEEB85;
+            border: 1px solid #ADDCFE;
             border-top: 4px solid var(--maroon);
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(42, 4, 17, 0.06);
