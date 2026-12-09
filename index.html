@@ -11,9 +11,11 @@
     <title>Future Academies | New Century Education</title>
 
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Lexend+Deca:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -22,27 +24,27 @@
 
     <header>
 
-        <a href="#home" onclick="showPage('home'); return false;">
+        <a href="#home" class="logo-link" data-page="home">
             <img src="Future Academies - Navy - logo.png"
                  class="logo"
                  alt="Future Academies Logo">
         </a>
 
-        <nav>
+        <nav aria-label="Main navigation">
 
-            <button onclick="showPage('home')">
+            <button class="nav-button active" data-page="home">
                 Home
             </button>
 
-            <button onclick="showPage('schools')">
+            <button class="nav-button" data-page="schools">
                 What we do
             </button>
 
-            <button onclick="showPage('leadership')">
+            <button class="nav-button" data-page="leadership">
                 Our Leadership Team
             </button>
 
-            <button onclick="showPage('contact-info')">
+            <button class="nav-button" data-page="contact-info">
                 Contact
             </button>
 
@@ -61,23 +63,15 @@
 
     <!-- MOBILE MENU -->
 
-    <div id="mobileMenu">
+    <div id="mobileMenu" aria-label="Mobile navigation">
 
-        <button onclick="showPage('home')">
-            Home
-        </button>
+        <button data-page="home">Home</button>
 
-        <button onclick="showPage('schools')">
-            What we do
-        </button>
+        <button data-page="schools">What we do</button>
 
-        <button onclick="showPage('leadership')">
-            Our Leadership Team
-        </button>
+        <button data-page="leadership">Our Leadership Team</button>
 
-        <button onclick="showPage('contact-info')">
-            Contact
-        </button>
+        <button data-page="contact-info">Contact</button>
 
     </div>
 
@@ -86,14 +80,15 @@
 
     <main id="home" class="page active">
 
-        <!-- HERO SECTION -->
+        <!-- HERO -->
 
         <section class="hero">
 
-            <h1>
-                Empowering minds, shaping futures.
-            </h1> 
-            <h1> <span>تمكين العقول وبناء المستقبل</span></h1>
+            <h1>Empowering minds, shaping futures.</h1>
+
+            <p class="arabic">
+                تمكين العقول وبناء المستقبل
+            </p>
 
             <p>
                 Future Academies is a New Century Education company,
@@ -103,13 +98,11 @@
 
             <div class="hero-buttons">
 
-                <button class="main-button"
-                        onclick="showPage('schools')">
+                <button class="main-button" data-page="schools">
                     What we do
                 </button>
 
-                <button class="main-button"
-                        onclick="showPage('leadership')">
+                <button class="main-button" data-page="leadership">
                     Meet Our Leadership
                 </button>
 
@@ -121,27 +114,18 @@
             <div class="stats">
 
                 <div class="stat">
-
                     <h2>New Century Education</h2>
-
                     <p>Our parent company</p>
-
                 </div>
 
                 <div class="stat">
-
                     <h2>Abu Dhabi</h2>
-
                     <p>Where we are based</p>
-
                 </div>
 
                 <div class="stat">
-
                     <h2>3 Services</h2>
-
                     <p>School operations, consulting and training</p>
-
                 </div>
 
             </div>
@@ -149,14 +133,13 @@
         </section>
 
 
-        <!-- ABOUT FUTURE ACADEMIES -->
+        <!-- ABOUT -->
 
         <section class="section two-columns">
 
             <div class="about-image">
 
-                <img src="fa.jpeg"
-                     alt="Future Academies">
+                <img src="fa.jpeg" alt="Future Academies">
 
             </div>
 
@@ -166,9 +149,7 @@
                     About Future Academies
                 </h2>
 
-                <h3>
-                    A New Century Education company
-                </h3>
+                <h3>A New Century Education company</h3>
 
                 <p>
                     Future Academies was founded by New Century
@@ -204,9 +185,7 @@
 
         <section class="section">
 
-            <h2 class="section-title">
-                What we do
-            </h2>
+            <h2 class="section-title">What we do</h2>
 
             <p>
                 Future Academies is a company from New Century Education,
@@ -257,9 +236,7 @@
 
         <section class="section">
 
-            <h2 class="section-title">
-                Empowerment
-            </h2>
+            <h2 class="section-title">Empowerment</h2>
 
             <p>
                 We give students, teachers and leaders the tools
@@ -303,16 +280,13 @@
 
         <section class="section">
 
-            <h2 class="section-title">
-                Our Leadership Team
-            </h2>
+            <h2 class="section-title">Our Leadership Team</h2>
 
             <div class="leadership-container">
 
                 <div class="about-image">
 
-                    <img src="dina.jpg"
-                         alt="Dina Khuffash">
+                    <img src="dina.jpg" alt="Dina Khuffash">
 
                 </div>
 
@@ -348,9 +322,7 @@
 
         <section class="section">
 
-            <h2 class="section-title">
-                Get in touch
-            </h2>
+            <h2 class="section-title">Get in touch</h2>
 
             <p>
                 Interested in working with us, or want to know more?
@@ -358,8 +330,6 @@
             </p>
 
             <div class="contact-details">
-
-                <!-- LOCATION -->
 
                 <div class="contact-box">
 
@@ -372,9 +342,6 @@
                     </p>
 
                 </div>
-
-
-                <!-- PHONE -->
 
                 <div class="contact-box">
 
@@ -393,9 +360,6 @@
                     </p>
 
                 </div>
-
-
-                <!-- EMAIL -->
 
                 <div class="contact-box">
 
@@ -420,17 +384,13 @@
 
         <div class="footer-content">
 
-            <!-- COMPANY DETAILS -->
-
             <div>
 
                 <img src="Future Academies - Navy - logo white.png"
                      class="footer-logo"
                      alt="Future Academies Logo">
 
-                <h2>
-                    FUTURE ACADEMIES
-                </h2>
+                <h2>FUTURE ACADEMIES</h2>
 
                 <p>
                     Empowerment | Elevation | Transformation
@@ -445,23 +405,15 @@
 
                 <h3>Quick Links</h3>
 
-                <a href="#home"
-                   onclick="showPage('home'); return false;">
-                    Home
-                </a>
+                <a href="#home" data-page="home">Home</a>
 
-                <a href="#schools"
-                   onclick="showPage('schools'); return false;">
-                    What we do
-                </a>
+                <a href="#schools" data-page="schools">What we do</a>
 
-                <a href="#leadership"
-                   onclick="showPage('leadership'); return false;">
+                <a href="#leadership" data-page="leadership">
                     Our Leadership Team
                 </a>
 
-                <a href="#contact-info"
-                   onclick="showPage('contact-info'); return false;">
+                <a href="#contact-info" data-page="contact-info">
                     Contact
                 </a>
 
@@ -480,20 +432,14 @@
                     United Arab Emirates.
                 </p>
 
-                <p>
-                    Phone: 800 6233
-                </p>
+                <p>Phone: 800 6233</p>
 
-                <p>
-                    Email: info@futureacademies.ae
-                </p>
+                <p>Email: info@futureacademies.ae</p>
 
             </div>
 
         </div>
 
-
-        <!-- FOOTER BOTTOM -->
 
         <div class="footer-bottom">
 
@@ -510,10 +456,7 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
 
 </body>
-
 </html>
