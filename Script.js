@@ -5,7 +5,7 @@ var pages = document.querySelectorAll(".page");
 
 var navigationButtons = document.querySelectorAll("[data-page]");
 
-var mobileMenu = document.getElementById("mobileMenu");
+var mobileMenu = document.getElementById("mobileMenu"); 
 
 var menuButton = document.querySelector(".menu-button");
 
