@@ -20,7 +20,7 @@ html {
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+font-family: 'Alexandria', sans-serif;
     background: var(--cream);
     color: var(--text);
 }
