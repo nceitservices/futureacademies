@@ -16,8 +16,8 @@ html {
         :root {
             --maroon: #09102B;
             --dark: #132153;
-            --gold: #dec850;
-            --cream: #dec850;
+            --gold: #ffe766;
+            --cream: #ffe766;
             --light: #9CD8EC;
         }
 
@@ -164,7 +164,7 @@ html {
 
         .card {
             padding: 40px;
-            border: 1px solid #4D8DF4;
+            border: 1px solid #ffe766;
             border-top: 4px solid var(--maroon);
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(42, 4, 17, 0.06);
