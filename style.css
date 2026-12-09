@@ -1,11 +1,16 @@
 
-/* 1. GLOBAL SETTING */
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
 
 :root {
     --primary: #132153;
-    --sand: #FEEB85;
-    --light-blue: #ADDCFE;
+    --dodger: #0478E3;
     --blue: #4D8DF4;
+    --regent: #9CD8EC;
+    --light-blue: #ADDCFE;
+    --sand: #FEEB85;
+
     --white: #FFFFFF;
     --background: #F7FAFE;
     --text: #333333;
@@ -28,15 +33,13 @@ body {
 }
 
 
-/* 2. ANIMATIOS */
+/* =====================================
+   2. ANIMATIONS
+===================================== */
 
 @keyframes pageFade {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes slideUp {
@@ -51,7 +54,9 @@ body {
 }
 
 
-/* 3. HEADER */
+/* =====================================
+   3. HEADER
+===================================== */
 
 header {
     background: var(--white);
@@ -59,10 +64,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid var(--light-blue);
+    border-bottom: 2px solid var(--regent);
     position: sticky;
     top: 0;
     z-index: 10;
+    transition: 0.3s;
 }
 
 header:hover {
@@ -76,7 +82,9 @@ header:hover {
 }
 
 
-/* 4. DESKTOP MENU */
+/* =====================================
+   4. DESKTOP MENU
+===================================== */
 
 nav button {
     background: none;
@@ -89,13 +97,15 @@ nav button {
 }
 
 nav button:hover {
-    background: var(--primary);
+    background: var(--dodger);
     color: var(--white);
     border-radius: 5px;
 }
 
 
-/* 5. MOBILE MENU */
+/* =====================================
+   5. MOBILE MENU
+===================================== */
 
 .menu-button {
     display: none;
@@ -113,7 +123,7 @@ nav button:hover {
     position: sticky;
     top: 92px;
     z-index: 9;
-    border-bottom: 1px solid var(--light-blue);
+    border-bottom: 1px solid var(--regent);
 }
 
 #mobileMenu button {
@@ -126,6 +136,7 @@ nav button:hover {
     color: var(--primary);
     font-size: 16px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 #mobileMenu button:hover {
@@ -134,7 +145,9 @@ nav button:hover {
 }
 
 
-/* 6. PAGE NAVIGATION */
+/* =====================================
+   6. PAGE NAVIGATION
+===================================== */
 
 .page {
     display: block;
@@ -142,12 +155,15 @@ nav button:hover {
 }
 
 
-/* 7. HERO SECTION */
+/* =====================================
+   7. HERO SECTION
+===================================== */
 
 .hero {
     background: linear-gradient(
         120deg,
         var(--primary),
+        var(--dodger),
         var(--blue)
     );
     min-height: 600px;
@@ -169,7 +185,9 @@ nav button:hover {
 }
 
 
-/* 8. MAIN BUTTONS */
+/* =====================================
+   8. MAIN BUTTONS
+===================================== */
 
 .main-button {
     background: var(--sand);
@@ -186,10 +204,13 @@ nav button:hover {
 .main-button:hover {
     background: var(--white);
     transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 
-/* 9. GENERAL SECTIONS */
+/* =====================================
+   9. GENERAL SECTIONS
+===================================== */
 
 .section {
     padding: 55px 8%;
@@ -204,7 +225,7 @@ nav button:hover {
     display: block;
     width: 55px;
     height: 4px;
-    background: var(--blue);
+    background: var(--dodger);
     margin-top: 10px;
     transition: 0.3s;
 }
@@ -214,7 +235,9 @@ nav button:hover {
 }
 
 
-/* 10. CARDS */
+/* =====================================
+   10. CARDS
+===================================== */
 
 .cards {
     display: grid;
@@ -226,8 +249,8 @@ nav button:hover {
 .card {
     padding: 40px;
     background: var(--white);
-    border: 1px solid var(--light-blue);
-    border-top: 4px solid var(--blue);
+    border: 1px solid var(--regent);
+    border-top: 4px solid var(--dodger);
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(19, 33, 83, 0.06);
     transition: 0.3s;
@@ -236,6 +259,7 @@ nav button:hover {
 .card:hover {
     transform: translateY(-7px);
     box-shadow: 0 12px 28px rgba(19, 33, 83, 0.12);
+    border-color: var(--blue);
 }
 
 .card h2 {
@@ -248,7 +272,7 @@ nav button:hover {
 }
 
 .card-button {
-    background: var(--primary);
+    background: var(--dodger);
     color: var(--white);
     padding: 11px 18px;
     border: none;
@@ -258,18 +282,21 @@ nav button:hover {
 }
 
 .card-button:hover {
-    background: var(--blue);
+    background: var(--primary);
     transform: translateY(-3px);
 }
 
 
-/* 11. PHOTOS AND IMAGES */
+/* =====================================
+   11. PHOTOS AND IMAGES
+===================================== */
 
 .photo {
     height: 400px;
     display: flex;
     justify-content: center;
     align-items: center;
+    background: var(--light-blue);
     border-radius: 7px;
     margin-bottom: 20px;
     overflow: hidden;
@@ -291,6 +318,7 @@ nav button:hover {
     width: 100%;
     height: 400px;
     overflow: hidden;
+    background: var(--regent);
 }
 
 .about-image img {
@@ -305,7 +333,9 @@ nav button:hover {
 }
 
 
-/* 12. HOME PAGE STATISTICS */
+/* =====================================
+   12. HOME PAGE STATISTICS
+===================================== */
 
 .stats {
     display: grid;
@@ -317,14 +347,14 @@ nav button:hover {
 .stat {
     padding: 20px;
     background: var(--primary);
-    border: 1px solid var(--light-blue);
+    border: 1px solid var(--regent);
     border-radius: 10px;
     transition: 0.3s;
 }
 
 .stat:hover {
     transform: translateY(-5px);
-    background: var(--blue);
+    background: var(--dodger);
 }
 
 .stat h2 {
@@ -332,12 +362,14 @@ nav button:hover {
 }
 
 
-/* 13. SCHOOL INFORMATION*/
+/* =====================================
+   13. SCHOOL INFORMATION
+===================================== */
 
 .school-info {
     background: var(--white);
     padding: 30px;
-    border: 1px solid var(--light-blue);
+    border: 1px solid var(--regent);
     border-radius: 10px;
 }
 
@@ -352,7 +384,9 @@ nav button:hover {
 }
 
 
-/* 14. SCHOOL BANNER */
+/* =====================================
+   14. SCHOOL BANNER
+===================================== */
 
 .school-banner {
     height: 600px;
@@ -379,7 +413,9 @@ nav button:hover {
 }
 
 
-/* 15. ABOUT SECTION */
+/* =====================================
+   15. ABOUT SECTION
+===================================== */
 
 .two-columns {
     display: grid;
@@ -389,7 +425,9 @@ nav button:hover {
 }
 
 
-/* 16. BACK BUTTON */
+/* =====================================
+   16. BACK BUTTON
+===================================== */
 
 .back-button {
     background: var(--primary);
@@ -403,12 +441,14 @@ nav button:hover {
 }
 
 .back-button:hover {
-    background: var(--blue);
+    background: var(--dodger);
     transform: translateY(-3px);
 }
 
 
-/* 17. CONTACT SECTION */
+/* =====================================
+   17. CONTACT SECTION
+===================================== */
 
 #contact-info {
     background: var(--primary);
@@ -424,14 +464,14 @@ nav button:hover {
 
 .contact-box {
     padding: 20px;
-    border: 1px solid var(--light-blue);
+    border: 1px solid var(--regent);
     border-radius: 8px;
     transition: 0.3s;
 }
 
 .contact-box:hover {
     transform: translateY(-5px);
-    background: var(--blue);
+    background: var(--dodger);
 }
 
 .contact-box h3 {
@@ -439,7 +479,9 @@ nav button:hover {
 }
 
 
-/* 18. FOOTER */
+/* =====================================
+   18. FOOTER
+===================================== */
 
 footer {
     background: #0B1538;
@@ -452,7 +494,7 @@ footer {
     grid-template-columns: 2fr 1fr 1fr;
     gap: 30px;
     padding-bottom: 25px;
-    border-bottom: 1px solid var(--light-blue);
+    border-bottom: 1px solid var(--regent);
 }
 
 .footer-logo {
@@ -474,7 +516,7 @@ footer a {
 }
 
 footer a:hover {
-    color: var(--sand);
+    color: var(--regent);
     transform: translateX(5px);
 }
 
@@ -486,7 +528,9 @@ footer a:hover {
 }
 
 
-/* 19. TABLET RESPONSIVE DESIGN */
+/* =====================================
+   19. TABLET RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 850px) {
 
@@ -512,7 +556,9 @@ footer a:hover {
 }
 
 
-/* 20. MOBILE RESPONSIVE DESIGN */
+/* =====================================
+   20. MOBILE RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 550px) {
 
@@ -601,7 +647,9 @@ footer a:hover {
 }
 
 
-/* 21. SMALL MOBILE DEVICES */
+/* =====================================
+   21. SMALL MOBILE DEVICES
+===================================== */
 
 @media (max-width: 360px) {
 
@@ -619,7 +667,9 @@ footer a:hover {
 }
 
 
-/* 22. ACCESSIBILITY */
+/* =====================================
+   22. ACCESSIBILITY
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
