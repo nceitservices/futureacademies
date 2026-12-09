@@ -1,11 +1,10 @@
-
 // GET ALL PAGE ELEMENTS
 
 var pages = document.querySelectorAll(".page");
 
 var navigationButtons = document.querySelectorAll("[data-page]");
 
-var mobileMenu = document.getElementById("mobileMenu");
+var mobileMenu = document.getElementById("mobileMenu"); 
 
 var menuButton = document.querySelector(".menu-button");
 
@@ -189,3 +188,4 @@ window.addEventListener("DOMContentLoaded", function() {
     }
 
 });
+navigation buttns and header qouckifix isuue
