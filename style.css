@@ -141,6 +141,9 @@ nav button.active {
 
 
 /* PAGE NAVIGATION */
+.arabic{
+    color: var(--cream: #F7FAFD);
+}    
 
 .page {
     display: none;
