@@ -1,7 +1,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
 }
 
 * {
@@ -20,7 +19,7 @@ html {
 
 body {
     margin: 0;
-font-family: 'Alexandria', sans-serif;
+    font-family: 'Alexandria', sans-serif;
     background: var(--cream);
     color: var(--text);
 }
@@ -64,9 +63,9 @@ nav button {
     padding: 12px 15px;
     color: var(--navy);
     font-size: 15px;
+    font-family: inherit;
     font-weight: bold;
     cursor: pointer;
-    transition: color 0.3s ease;
 }
 
 nav button::after {
@@ -80,12 +79,14 @@ nav button::after {
     transition: width 0.3s ease;
 }
 
-nav button:hover {
-    color: #42659A;
+nav button:hover::after,
+nav button.active::after {
+    width: calc(100% - 30px);
 }
 
-nav button:hover::after {
-    width: calc(100% - 30px);
+nav button:hover,
+nav button.active {
+    color: #42659A;
 }
 
 .menu-button {
@@ -115,6 +116,10 @@ nav button:hover::after {
     box-shadow: 0 5px 15px rgba(19, 33, 83, 0.08);
 }
 
+#mobileMenu.show {
+    display: block;
+}
+
 #mobileMenu button {
     display: block;
     width: 100%;
@@ -123,19 +128,30 @@ nav button:hover::after {
     border: none;
     text-align: left;
     color: var(--navy);
+    font-family: inherit;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.3s ease, padding-left 0.3s ease;
 }
 
-#mobileMenu button:hover {
+#mobileMenu button:hover,
+#mobileMenu button.active {
     background: #EDF6FD;
-    padding-left: 22px;
 }
 
 
-/* HERO SECTION */
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+
+/* HERO */
 
 .hero {
     background: linear-gradient(120deg, #132153, #253B76);
@@ -146,18 +162,21 @@ nav button:hover::after {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    animation: heroAppear 1s ease;
+    animation: heroAppear 0.7s ease;
 }
 
 .hero h1 {
     font-size: 58px;
     max-width: 850px;
     line-height: 1.2;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
-.hero h1 span {
+.hero .arabic {
     color: var(--sand);
+    font-size: 25px;
+    direction: rtl;
+    text-align: left;
 }
 
 .hero p {
@@ -179,6 +198,7 @@ nav button:hover::after {
     padding: 14px 24px;
     border: 2px solid var(--sand);
     border-radius: 6px;
+    font-family: inherit;
     font-weight: bold;
     cursor: pointer;
     margin: 15px 10px 15px 0;
@@ -189,7 +209,6 @@ nav button:hover::after {
     background: transparent;
     color: var(--sand);
     transform: translateY(-4px);
-    box-shadow: 0 7px 18px rgba(0,0,0,0.15);
 }
 
 
@@ -229,7 +248,6 @@ nav button:hover::after {
 
 .section {
     padding: 65px 8%;
-    scroll-margin-top: 90px;
 }
 
 .section-title {
@@ -265,9 +283,7 @@ nav button:hover::after {
     border-top: 4px solid var(--blue);
     border-radius: 12px;
     box-shadow: var(--shadow);
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .card:hover {
@@ -286,7 +302,7 @@ nav button:hover::after {
 }
 
 
-/* PHOTOS */
+/* IMAGES */
 
 .photo {
     height: 400px;
@@ -325,7 +341,7 @@ nav button:hover::after {
 }
 
 
-/* ABOUT SECTION */
+/* ABOUT */
 
 .two-columns {
     display: grid;
@@ -344,7 +360,7 @@ nav button:hover::after {
 }
 
 
-/* LEADERSHIP SECTION */
+/* LEADERSHIP */
 
 #leadership {
     background: #EDF6FD;
@@ -368,13 +384,6 @@ nav button:hover::after {
     border-radius: 12px;
     box-shadow: var(--shadow);
     border-left: 5px solid var(--sand);
-}
-
-.leader-label {
-    color: #42659A;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
 }
 
 .leader-details h2 {
@@ -411,62 +420,13 @@ nav button:hover::after {
 }
 
 
-/* SCHOOL INFORMATION */
-
-.school-info {
-    background: white;
-    padding: 30px;
-    border: 1px solid #DCEBFA;
-    border-radius: 10px;
-}
-
-.school-info h2 {
-    color: var(--navy);
-}
-
-.school-info li {
-    line-height: 2;
-}
-
-.school-banner {
-    height: 600px;
-    background: #EAF5FD;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    overflow: hidden;
-}
-
-.school-banner img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-
-.back-button {
-    background: var(--navy);
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.back-button:hover {
-    background: #29417D;
-    transform: translateY(-3px);
-}
-
-
 /* CONTACT */
 
 #contact-info {
     background: var(--navy);
     color: white;
     border-top: 5px solid var(--sand);
+    min-height: 450px;
 }
 
 #contact-info h2 {
@@ -537,12 +497,11 @@ footer a {
     color: white;
     text-decoration: none;
     margin: 12px 0;
-    transition: color 0.3s ease, padding-left 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 footer a:hover {
     color: var(--blue);
-    padding-left: 5px;
 }
 
 .footer-bottom {
@@ -557,7 +516,6 @@ footer a:hover {
 /* ANIMATIONS */
 
 @keyframes heroAppear {
-
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -567,7 +525,6 @@ footer a:hover {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 
@@ -580,7 +537,6 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -588,7 +544,6 @@ a:focus-visible {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
-
 }
 
 
@@ -614,14 +569,7 @@ a:focus-visible {
 
     .hero {
         min-height: 500px;
-        height: auto;
     }
-
-    .two-columns > div,
-    .leadership-container > div {
-        min-width: 0;
-    }
-
 }
 
 
@@ -642,7 +590,6 @@ a:focus-visible {
     .logo {
         width: 135px;
         height: 52px;
-        max-width: 70%;
     }
 
     #mobileMenu {
@@ -672,6 +619,10 @@ a:focus-visible {
 
     .hero p {
         font-size: 15px;
+    }
+
+    .hero .arabic {
+        font-size: 20px;
     }
 
     .main-button {
@@ -711,21 +662,6 @@ a:focus-visible {
         font-size: 27px;
     }
 
-    .school-banner {
-        height: 200px;
-    }
-
-    .school-info {
-        padding: 20px;
-        overflow-wrap: break-word;
-    }
-
-    .contact-box,
-    .stat {
-        min-width: 0;
-        overflow-wrap: break-word;
-    }
-
     footer {
         padding: 35px 6% 20px;
     }
@@ -735,7 +671,6 @@ a:focus-visible {
         gap: 10px;
         text-align: center;
     }
-
 }
 
 
@@ -754,5 +689,4 @@ a:focus-visible {
     .main-button {
         padding: 12px 16px;
     }
-
 }
