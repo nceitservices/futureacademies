@@ -1,33 +1,38 @@
 
-/* =========================================
-   GLOBAL SETTINGS
-========================================= */
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
 
-html {
-    scroll-behavior: smooth;
+:root {
+    --primary: #132153;
+    --sand: #FEEB85;
+    --light-blue: #ADDCFE;
+    --blue: #4D8DF4;
+    --white: #FFFFFF;
+    --background: #F7FAFE;
+    --text: #333333;
 }
 
 * {
     box-sizing: border-box;
 }
 
-:root {
-    --maroon: #5C0F28;
-    --dark: #2A0411;
-    --gold: #D5B56E;
-    --cream: #FAF8F5;
-    --light: #F5EEDF;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: var(--cream);
-    color: #333;
-    animation: pageFade 0.8s ease-in-out;
+    background: var(--background);
+    color: var(--text);
+    animation: pageFade 0.8s ease;
 }
 
-/* PAGE FADE */
+
+/* =====================================
+   2. ANIMATIONS
+===================================== */
 
 @keyframes pageFade {
     from {
@@ -37,163 +42,6 @@ body {
         opacity: 1;
     }
 }
-
-/* =========================================
-   HEADER
-========================================= */
-
-header {
-    background: white;
-    padding: 15px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    transition: box-shadow 0.3s ease;
-}
-
-header:hover {
-    box-shadow: 0 4px 15px rgba(42, 4, 17, 0.08);
-}
-
-.logo {
-    width: 160px;
-    height: 60px;
-    object-fit: contain;
-}
-
-/* DESKTOP NAVIGATION */
-
-nav button {
-    background: none;
-    border: none;
-    padding: 12px;
-    color: var(--maroon);
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-nav button:hover {
-    background: var(--maroon);
-    color: white;
-    border-radius: 5px;
-    transform: translateY(-2px);
-}
-
-/* MOBILE MENU BUTTON */
-
-.menu-button {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 25px;
-    color: var(--maroon);
-    cursor: pointer;
-}
-
-/* MOBILE MENU */
-
-#mobileMenu {
-    display: none;
-    background: white;
-    padding: 15px;
-    position: sticky;
-    top: 92px;
-    z-index: 9;
-    border-bottom: 1px solid var(--gold);
-}
-
-#mobileMenu button {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    background: white;
-    border: none;
-    text-align: left;
-    color: var(--maroon);
-    font-size: 16px;
-    cursor: pointer;
-    transition: background 0.3s ease, padding-left 0.3s ease;
-}
-
-#mobileMenu button:hover {
-    background: var(--light);
-    padding-left: 20px;
-}
-
-#mobileMenu[style*="block"] {
-    animation: menuAppear 0.3s ease;
-}
-
-@keyframes menuAppear {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* =========================================
-   PAGE NAVIGATION
-========================================= */
-
-.page {
-    display: block;
-    scroll-margin-top: 90px;
-}
-
-/* =========================================
-   HERO SECTION
-========================================= */
-
-.hero {
-    background: linear-gradient(120deg, var(--dark), var(--maroon));
-    height: 800px;
-    color: white;
-    padding: 70px 8%;
-    border-bottom: 1px solid var(--gold);
-}
-
-.hero h1 {
-    font-size: 60px;
-    max-width: 750px;
-    animation: slideUp 0.9s ease both;
-}
-
-.hero p {
-    max-width: 1200px;
-    line-height: 1.7;
-    animation: slideUp 1.1s ease both;
-}
-
-.main-button {
-    background: var(--gold);
-    color: var(--dark);
-    padding: 13px 22px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px 8px 8px 0;
-    transition: all 0.3s ease;
-    animation: slideUp 1.3s ease both;
-}
-
-.main-button:hover {
-    background: white;
-    color: var(--maroon);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* HERO ANIMATION */
 
 @keyframes slideUp {
     from {
@@ -206,17 +54,167 @@ nav button:hover {
     }
 }
 
-/* =========================================
-   SECTIONS
-========================================= */
+
+/* =====================================
+   3. HEADER
+===================================== */
+
+header {
+    background: var(--white);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--light-blue);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header:hover {
+    box-shadow: 0 4px 15px rgba(19, 33, 83, 0.1);
+}
+
+.logo {
+    width: 160px;
+    height: 60px;
+    object-fit: contain;
+}
+
+
+/* =====================================
+   4. DESKTOP MENU
+===================================== */
+
+nav button {
+    background: none;
+    border: none;
+    padding: 12px;
+    color: var(--primary);
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   5. MOBILE MENU
+===================================== */
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+#mobileMenu {
+    display: none;
+    background: var(--white);
+    padding: 15px;
+    position: sticky;
+    top: 92px;
+    z-index: 9;
+    border-bottom: 1px solid var(--light-blue);
+}
+
+#mobileMenu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    border: none;
+    text-align: left;
+    color: var(--primary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#mobileMenu button:hover {
+    background: var(--light-blue);
+    padding-left: 20px;
+}
+
+
+/* =====================================
+   6. PAGE NAVIGATION
+===================================== */
+
+.page {
+    display: block;
+    scroll-margin-top: 90px;
+}
+
+
+/* =====================================
+   7. HERO SECTION
+===================================== */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--blue)
+    );
+    min-height: 600px;
+    color: var(--white);
+    padding: 70px 8%;
+    border-bottom: 3px solid var(--sand);
+}
+
+.hero h1 {
+    font-size: 60px;
+    max-width: 750px;
+    animation: slideUp 0.9s ease;
+}
+
+.hero p {
+    max-width: 1200px;
+    line-height: 1.7;
+    animation: slideUp 1.1s ease;
+}
+
+
+/* =====================================
+   8. MAIN BUTTONS
+===================================== */
+
+.main-button {
+    background: var(--sand);
+    color: var(--primary);
+    padding: 13px 22px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   9. GENERAL SECTIONS
+===================================== */
 
 .section {
     padding: 55px 8%;
 }
 
 .section-title {
-    color: var(--maroon);
-    transition: color 0.3s ease;
+    color: var(--primary);
 }
 
 .section-title::after {
@@ -224,18 +222,19 @@ nav button:hover {
     display: block;
     width: 55px;
     height: 4px;
-    background: var(--gold);
+    background: var(--blue);
     margin-top: 10px;
-    transition: width 0.4s ease;
+    transition: 0.3s;
 }
 
 .section-title:hover::after {
     width: 90px;
 }
 
-/* =========================================
-   CARDS
-========================================= */
+
+/* =====================================
+   10. CARDS
+===================================== */
 
 .cards {
     display: grid;
@@ -246,54 +245,47 @@ nav button:hover {
 
 .card {
     padding: 40px;
-    border: 1px solid #E5D6B5;
-    border-top: 4px solid var(--maroon);
+    background: var(--white);
+    border: 1px solid var(--light-blue);
+    border-top: 4px solid var(--blue);
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(42, 4, 17, 0.06);
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
+    box-shadow: 0 4px 12px rgba(19, 33, 83, 0.06);
+    transition: 0.3s;
 }
 
 .card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(42, 4, 17, 0.12);
-    border-color: var(--gold);
+    box-shadow: 0 12px 28px rgba(19, 33, 83, 0.12);
 }
 
 .card h2 {
-    color: var(--maroon);
-    transition: color 0.3s ease;
-}
-
-.card:hover h2 {
-    color: #9A6D32;
+    color: var(--primary);
 }
 
 .card p {
-    color: #555;
+    color: #555555;
     line-height: 1.7;
 }
 
 .card-button {
-    background: var(--maroon);
-    color: white;
+    background: var(--primary);
+    color: var(--white);
     padding: 11px 18px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 .card-button:hover {
-    background: var(--dark);
+    background: var(--blue);
     transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(42, 4, 17, 0.18);
 }
 
-/* =========================================
-   PHOTOS AND IMAGES
-========================================= */
+
+/* =====================================
+   11. PHOTOS AND IMAGES
+===================================== */
 
 .photo {
     height: 400px;
@@ -310,14 +302,12 @@ nav button:hover {
     height: 100%;
     object-fit: contain;
     object-position: center;
-    transition: transform 0.6s ease;
+    transition: 0.5s;
 }
 
 .photo:hover img {
     transform: scale(1.035);
 }
-
-/* ABOUT IMAGE */
 
 .about-image {
     width: 100%;
@@ -329,16 +319,17 @@ nav button:hover {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.6s ease;
+    transition: 0.5s;
 }
 
 .about-image:hover img {
     transform: scale(1.035);
 }
 
-/* =========================================
-   HOME PAGE STATISTICS
-========================================= */
+
+/* =====================================
+   12. HOME PAGE STATISTICS
+===================================== */
 
 .stats {
     display: grid;
@@ -349,40 +340,35 @@ nav button:hover {
 
 .stat {
     padding: 20px;
-    border: 0.01px solid var(--light);
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--primary);
+    border: 1px solid var(--light-blue);
     border-radius: 10px;
-    transition: transform 0.3s ease,
-                background 0.3s ease;
+    transition: 0.3s;
 }
 
 .stat:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--blue);
 }
 
 .stat h2 {
-    color: var(--gold);
+    color: var(--sand);
 }
 
-/* =========================================
-   SCHOOL INFORMATION
-========================================= */
+
+/* =====================================
+   13. SCHOOL INFORMATION
+===================================== */
 
 .school-info {
-    background: white;
+    background: var(--white);
     padding: 30px;
-    border: 1px solid #E5D6B5;
+    border: 1px solid var(--light-blue);
     border-radius: 10px;
-    transition: box-shadow 0.3s ease;
-}
-
-.school-info:hover {
-    box-shadow: 0 8px 22px rgba(42, 4, 17, 0.08);
 }
 
 .school-info h2 {
-    color: var(--maroon);
+    color: var(--primary);
     margin-top: 25px;
     margin-bottom: 25px;
 }
@@ -391,12 +377,14 @@ nav button:hover {
     line-height: 2;
 }
 
-/* SCHOOL BANNER */
+
+/* =====================================
+   14. SCHOOL BANNER
+===================================== */
 
 .school-banner {
     height: 600px;
-    background: var(--light);
-    color: var(--maroon);
+    background: var(--light-blue);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -411,36 +399,17 @@ nav button:hover {
     width: auto;
     height: auto;
     object-fit: contain;
-    transition: transform 0.6s ease;
+    transition: 0.5s;
 }
 
 .school-banner:hover img {
     transform: scale(1.035);
 }
 
-/* BACK BUTTON */
 
-.back-button {
-    background: var(--maroon);
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-bottom: 25px;
-    margin-top: 25px;
-    transition: all 0.3s ease;
-}
-
-.back-button:hover {
-    background: var(--dark);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(42, 4, 17, 0.18);
-}
-
-/* =========================================
-   ABOUT SECTION
-========================================= */
+/* =====================================
+   15. ABOUT SECTION
+===================================== */
 
 .two-columns {
     display: grid;
@@ -449,14 +418,36 @@ nav button:hover {
     align-items: center;
 }
 
-/* =========================================
-   CONTACT SECTION
-========================================= */
+
+/* =====================================
+   16. BACK BUTTON
+===================================== */
+
+.back-button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 25px 0;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   17. CONTACT SECTION
+===================================== */
 
 #contact-info {
-    background: var(--dark);
-    color: white;
-    border-top: 5px solid var(--gold);
+    background: var(--primary);
+    color: var(--white);
+    border-top: 5px solid var(--sand);
 }
 
 .contact-details {
@@ -467,28 +458,28 @@ nav button:hover {
 
 .contact-box {
     padding: 20px;
-    border: 1px solid var(--gold);
+    border: 1px solid var(--light-blue);
     border-radius: 8px;
-    transition: transform 0.3s ease,
-                background 0.3s ease;
+    transition: 0.3s;
 }
 
 .contact-box:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--blue);
 }
 
 .contact-box h3 {
-    color: var(--gold);
+    color: var(--sand);
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+
+/* =====================================
+   18. FOOTER
+===================================== */
 
 footer {
-    background: #21030D;
-    color: white;
+    background: #0B1538;
+    color: var(--white);
     padding: 45px 8% 20px;
 }
 
@@ -497,7 +488,7 @@ footer {
     grid-template-columns: 2fr 1fr 1fr;
     gap: 30px;
     padding-bottom: 25px;
-    border-bottom: 1px solid #6A4A51;
+    border-bottom: 1px solid var(--light-blue);
 }
 
 .footer-logo {
@@ -507,20 +498,19 @@ footer {
 }
 
 footer h3 {
-    color: var(--gold);
+    color: var(--sand);
 }
 
 footer a {
     display: block;
-    color: white;
+    color: var(--white);
     text-decoration: none;
     margin: 10px 0;
-    transition: color 0.3s ease,
-                transform 0.3s ease;
+    transition: 0.3s;
 }
 
 footer a:hover {
-    color: var(--gold);
+    color: var(--sand);
     transform: translateX(5px);
 }
 
@@ -531,9 +521,10 @@ footer a:hover {
     font-size: 13px;
 }
 
-/* =========================================
-   TABLET RESPONSIVE DESIGN
-========================================= */
+
+/* =====================================
+   19. TABLET RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 850px) {
 
@@ -554,22 +545,14 @@ footer a:hover {
     }
 
     .hero {
-        height: auto;
         min-height: 500px;
-    }
-
-    .two-columns > div {
-        min-width: 0;
-    }
-
-    .card {
-        min-width: 0;
     }
 }
 
-/* =========================================
-   MOBILE RESPONSIVE DESIGN
-========================================= */
+
+/* =====================================
+   20. MOBILE RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 550px) {
 
@@ -586,19 +569,12 @@ footer a:hover {
     .logo {
         width: 135px;
         height: 52px;
-        max-width: 70%;
-    }
-
-    .menu-button {
-        padding: 8px;
     }
 
     #mobileMenu {
         padding: 10px 5%;
         top: 74px;
     }
-
-    /* SINGLE COLUMN LAYOUT */
 
     .cards,
     .stats,
@@ -608,10 +584,7 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 
-    /* HERO */
-
     .hero {
-        height: auto;
         min-height: 0;
         padding: 40px 6%;
     }
@@ -627,25 +600,13 @@ footer a:hover {
         overflow-wrap: break-word;
     }
 
-    .main-button {
-        max-width: 100%;
-        margin: 8px 6px 8px 0;
-    }
-
-    /* SECTIONS */
-
     .section {
         padding: 40px 6%;
     }
 
-    /* CARDS */
-
     .card {
         padding: 25px;
-        min-width: 0;
     }
-
-    /* PHOTOS */
 
     .photo {
         height: 250px;
@@ -659,8 +620,6 @@ footer a:hover {
         height: 200px;
     }
 
-    /* SCHOOL INFORMATION */
-
     .school-info {
         padding: 20px;
         overflow-wrap: break-word;
@@ -670,30 +629,21 @@ footer a:hover {
         padding-left: 22px;
     }
 
-    /* CONTACT AND STATS */
-
-    .contact-box,
-    .stat {
-        min-width: 0;
-        overflow-wrap: break-word;
-    }
-
-    /* FOOTER */
-
-    footer {
-        padding: 35px 6% 20px;
-    }
-
     .footer-bottom {
         flex-direction: column;
         gap: 10px;
         text-align: center;
     }
+
+    footer {
+        padding: 35px 6% 20px;
+    }
 }
 
-/* =========================================
-   SMALL MOBILE DEVICES
-========================================= */
+
+/* =====================================
+   21. SMALL MOBILE DEVICES
+===================================== */
 
 @media (max-width: 360px) {
 
@@ -710,9 +660,10 @@ footer a:hover {
     }
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+
+/* =====================================
+   22. ACCESSIBILITY
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
