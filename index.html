@@ -1,203 +1,453 @@
 
-<!-- HOME PAGE -->
-<main id="home" class="page active">
+<!DOCTYPE html>
+<html lang="en">
 
-    <section class="hero">
-        <h1>
-            Empowering minds, shaping futures.
-            <span style="color: var(--gold);">
-                تمكين العقول وبناء المستقبل
-            </span>
-        </h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <p>
-            Future Academies is a New Century Education company,
-            established in Abu Dhabi to acquire and operate schools
-            and to offer consulting and training services.
-        </p>
+    <title>Future Academies</title>
 
-        <button class="main-button" onclick="showPage('schools')">
-            What we do
-        </button>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 
-        <button class="main-button" onclick="showPage('leadership')">
-            Meet Our Leadership
-        </button>
+    <!-- Alexandria Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        <div class="stats">
-            <div class="stat">
-                <h2>New Century Education</h2>
-                <p>Our parent company</p>
-            </div>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
 
-            <div class="stat">
-                <h2>Abu Dhabi</h2>
-                <p>Where we are based</p>
-            </div>
+<body>
 
-            <div class="stat">
-                <h2>3 Services</h2>
-                <p>School operations, consulting and training</p>
-            </div>
-        </div>
-    </section>
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
 
-    <section class="section two-columns">
-        <div class="about-image">
-            <img src="fa.jpeg" alt="Future Academies">
-        </div>
+    <header>
 
-        <div class="about-content">
-            <h2 class="section-title">About Future Academies</h2>
+        <a href="#home" onclick="showPage('home'); return false;">
+            <img src="Future Academies - Navy - logo.png"
+                 class="logo"
+                 alt="Future Academies Logo">
+        </a>
 
-            <h3>A New Century Education company</h3>
-            <p>
-                Future Academies was founded by New Century Education
-                to grow its work beyond its current schools. We build
-                on the group's experience of running schools in the UAE.
-            </p>
+        <nav>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('schools')">What we do</button>
+            <button onclick="showPage('leadership')">Our Leadership Team</button>
+        </nav>
 
-            <h3>Our Mission</h3>
-            <p>
-                To empower learners and educators with the schools,
-                skills and support they need to succeed.
-            </p>
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
 
-            <h3>Our Vision</h3>
-            <p>
-                To be a trusted partner for quality education
-                in the UAE and the region.
-            </p>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2 class="section-title">Our Values</h2>
-
-        <div class="cards">
-            <div class="card">
-                <h2>Empowerment</h2>
-                <p>
-                    We give students, teachers and leaders the tools
-                    and confidence to do their best work.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2>Elevation</h2>
-                <p>
-                    We raise standards in every school and
-                    programme we work with.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2>Transformation</h2>
-                <p>
-                    We create positive and lasting change
-                    through education.
-                </p>
-            </div>
-        </div>
-    </section>
-
-</main>
+    </header>
 
 
-<!-- WHAT WE DO PAGE -->
-<main id="schools" class="page">
+    <!-- ================================= -->
+    <!-- MOBILE MENU -->
+    <!-- ================================= -->
 
-    <section class="section page-heading">
-        <h1 class="section-title">What We Do</h1>
-        <p>
-            We support the growth and development of education
-            through school operations, consulting and training.
-        </p>
+    <div id="mobileMenu">
 
-        <div class="cards">
-            <div class="card">
-                <h2>School Operations</h2>
-                <p>
-                    We are established to acquire and operate
-                    schools in the UAE.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2>Consulting</h2>
-                <p>
-                    We offer advisory services to school owners
-                    and operators.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2>Training</h2>
-                <p>
-                    We offer professional development for teachers,
-                    school leaders and support staff.
-                </p>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-
-<!-- LEADERSHIP PAGE -->
-<main id="leadership" class="page">
-
-    <section class="section leadership-section two-columns">
-
-        <div class="about-image">
-            <img src="dina.jpg" alt="Dina Khuffash">
-        </div>
-
-        <div class="about-content">
-            <h2 class="section-title">Dina Khuffash</h2>
-
-            <h3>Chief Executive Officer</h3>
-
-            <p>
-                Over 25 years of experience in education
-                in the Middle East.
-            </p>
-        </div>
-
-    </section>
-
-</main>
-
-
-<!-- CONTACT SECTION -->
-<section id="contact-info" class="section">
-
-    <h2 class="section-title">Campus & Admissions Information</h2>
-
-    <p>Contact us by phone or email.</p>
-
-    <div class="contact-details">
-
-        <div class="contact-box">
-            <h3>Location</h3>
-            <p>
-                CI Tower, Al Bateen Street,
-                Abu Dhabi,
-                United Arab Emirates.
-            </p>
-        </div>
-
-        <div class="contact-box">
-            <h3>Phone & Hours</h3>
-            <p>+971 800 6233</p>
-            <p>Monday–Friday, 9:00 AM – 4:00 PM</p>
-        </div>
-
-        <div class="contact-box">
-            <h3>Email</h3>
-            <p>info@futureacademies.ae</p>
-        </div>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('schools')">What we do</button>
+        <button onclick="showPage('leadership')">Our Leadership Team</button>
 
     </div>
 
-</section>
+
+    <!-- ================================= -->
+    <!-- HOME PAGE -->
+    <!-- ================================= -->
+
+    <main id="home" class="page active">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <h1>
+                Empowering minds, shaping futures.
+                <span style="color: var(--gold);">
+                    تمكين العقول وبناء المستقبل
+                </span>
+            </h1>
+
+            <p>
+                Future Academies is a New Century Education company,
+                established in Abu Dhabi to acquire and operate schools
+                and to offer consulting and training services.
+            </p>
+
+            <button class="main-button" onclick="showPage('schools')">
+                What we do
+            </button>
+
+            <button class="main-button" onclick="showPage('leadership')">
+                Meet Our Leadership
+            </button>
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h2>New Century Education</h2>
+                    <p>Our parent company</p>
+                </div>
+
+                <div class="stat">
+                    <h2>Abu Dhabi</h2>
+                    <p>Where we are based</p>
+                </div>
+
+                <div class="stat">
+                    <h2>3 Services</h2>
+                    <p>School operations, consulting and training</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT FUTURE ACADEMIES -->
+
+        <section class="section two-columns">
+
+            <div class="about-image">
+                <img src="fa.jpeg" alt="Future Academies">
+            </div>
+
+            <div class="about-content">
+
+                <h2 class="section-title">
+                    About Future Academies
+                </h2>
+
+                <h3>A New Century Education company</h3>
+
+                <p>
+                    Future Academies was founded by New Century Education
+                    to grow its work beyond its current schools. We build
+                    on the group's experience of running schools in the UAE.
+                </p>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To empower learners and educators with the schools,
+                    skills and support they need to succeed.
+                </p>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To be a trusted partner for quality education
+                    in the UAE and the region.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR VALUES -->
+
+        <section class="section">
+
+            <h2 class="section-title">Our Values</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h2>Empowerment</h2>
+
+                    <p>
+                        We give students, teachers and leaders the tools
+                        and confidence to do their best work.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Elevation</h2>
+
+                    <p>
+                        We raise standards in every school and
+                        programme we work with.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Transformation</h2>
+
+                    <p>
+                        We create positive and lasting change
+                        through education.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- WHAT WE DO PAGE -->
+    <!-- ================================= -->
+
+    <main id="schools" class="page">
+
+        <section class="section page-heading">
+
+            <h1 class="section-title">What We Do</h1>
+
+            <p>
+                Future Academies is a company from New Century Education,
+                established to grow the group's work in education.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h2>School Operations</h2>
+
+                    <p>
+                        We are established to acquire and operate
+                        schools in the UAE.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Consulting</h2>
+
+                    <p>
+                        We offer advisory services to school owners
+                        and operators.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Training</h2>
+
+                    <p>
+                        We offer professional development for teachers,
+                        school leaders and support staff.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- LEADERSHIP PAGE -->
+    <!-- ================================= -->
+
+    <main id="leadership" class="page">
+
+        <section class="leadership-section">
+
+            <!-- LEFT SIDE: DINA PHOTO -->
+
+            <div class="leadership-image">
+
+                <img src="dina.jpg" alt="Dina Khuffash">
+
+            </div>
+
+
+            <!-- RIGHT SIDE: DINA DETAILS -->
+
+            <div class="leadership-content">
+
+                <h2>Dina Khuffash</h2>
+
+                <h3>Chief Executive Officer</h3>
+
+                <p>
+                    Over 25 years of experience in education
+                    in the Middle East.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- CONTACT SECTION -->
+    <!-- ================================= -->
+
+    <section id="contact-info" class="section">
+
+        <h2 class="section-title">
+            Campus & Admissions Information
+        </h2>
+
+        <p>Contact us by phone or email.</p>
+
+        <div class="contact-details">
+
+
+            <!-- LOCATION -->
+
+            <div class="contact-box">
+
+                <h3>Location</h3>
+
+                <p>
+                    CI Tower, Al Bateen Street,
+                    Abu Dhabi,
+                    United Arab Emirates.
+                </p>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="contact-box">
+
+                <h3>Phone & Hours</h3>
+
+                <p>+971 800 6233</p>
+
+                <p>Monday–Friday, 9:00 AM – 4:00 PM</p>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="contact-box">
+
+                <h3>Email</h3>
+
+                <p>info@futureacademies.ae</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- FOOTER -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+
+            <!-- COMPANY INFORMATION -->
+
+            <div>
+
+                <img src="Future Academies - Navy - logo white.png"
+                     class="footer-logo"
+                     alt="Future Academies Logo">
+
+                <h2>FUTURE ACADEMIES</h2>
+
+                <p>
+                    Empowerment | Elevation | Transformation
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="#home"
+                   onclick="showPage('home'); return false;">
+                    Home
+                </a>
+
+                <a href="#schools"
+                   onclick="showPage('schools'); return false;">
+                    What we do
+                </a>
+
+                <a href="#leadership"
+                   onclick="showPage('leadership'); return false;">
+                    Our Leadership Team
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER CONTACT -->
+
+            <div>
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    CI Tower, Al Bateen Street,
+                    Abu Dhabi,
+                    United Arab Emirates.
+                </p>
+
+                <p>Phone: 800 6233</p>
+
+                <p>Email: info@futureacademies.ae</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Future Academies. All Rights Reserved.
+            </span>
+
+            <span>
+                Schools | Training | Academics
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
