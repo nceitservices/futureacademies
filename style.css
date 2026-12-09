@@ -1,3 +1,4 @@
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
@@ -23,6 +24,7 @@ body {
     background: var(--cream);
     color: var(--text);
 }
+
 
 /* HEADER */
 
@@ -95,16 +97,22 @@ nav button:hover::after {
     cursor: pointer;
 }
 
+
 /* MOBILE MENU */
 
 #mobileMenu {
     display: none;
     background: white;
     padding: 15px;
-    position: sticky;
-    top: 85px;
-    z-index: 90;
+    position: fixed;
+    top: 84px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    z-index: 99;
     border-bottom: 2px solid var(--blue);
+    box-shadow: 0 5px 15px rgba(19, 33, 83, 0.08);
 }
 
 #mobileMenu button {
@@ -116,6 +124,7 @@ nav button:hover::after {
     text-align: left;
     color: var(--navy);
     font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
     transition: background 0.3s ease, padding-left 0.3s ease;
 }
@@ -124,6 +133,7 @@ nav button:hover::after {
     background: #EDF6FD;
     padding-left: 22px;
 }
+
 
 /* HERO SECTION */
 
@@ -157,6 +167,12 @@ nav button:hover::after {
     color: #E6EEFF;
 }
 
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
 .main-button {
     background: var(--sand);
     color: var(--navy);
@@ -175,6 +191,7 @@ nav button:hover::after {
     transform: translateY(-4px);
     box-shadow: 0 7px 18px rgba(0,0,0,0.15);
 }
+
 
 /* STATS */
 
@@ -207,10 +224,12 @@ nav button:hover::after {
     font-size: 14px;
 }
 
+
 /* SECTIONS */
 
 .section {
     padding: 65px 8%;
+    scroll-margin-top: 90px;
 }
 
 .section-title {
@@ -228,6 +247,7 @@ nav button:hover::after {
     margin-top: 12px;
     border-radius: 5px;
 }
+
 
 /* CARDS */
 
@@ -264,6 +284,7 @@ nav button:hover::after {
     color: #555F73;
     line-height: 1.8;
 }
+
 
 /* PHOTOS */
 
@@ -303,6 +324,7 @@ nav button:hover::after {
     transform: scale(1.04);
 }
 
+
 /* ABOUT SECTION */
 
 .two-columns {
@@ -320,6 +342,74 @@ nav button:hover::after {
     line-height: 1.8;
     color: #555F73;
 }
+
+
+/* LEADERSHIP SECTION */
+
+#leadership {
+    background: #EDF6FD;
+}
+
+.leadership-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.leadership-container .about-image {
+    height: 480px;
+    background: white;
+}
+
+.leader-details {
+    background: white;
+    padding: 45px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--sand);
+}
+
+.leader-label {
+    color: #42659A;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.leader-details h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.leader-details h3 {
+    color: #42659A;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.leader-line {
+    width: 60px;
+    height: 4px;
+    background: var(--sand);
+    margin: 22px 0;
+    border-radius: 5px;
+}
+
+.leader-details p {
+    color: #555F73;
+    line-height: 1.8;
+}
+
+.leader-footer {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
 
 /* SCHOOL INFORMATION */
 
@@ -370,6 +460,7 @@ nav button:hover::after {
     transform: translateY(-3px);
 }
 
+
 /* CONTACT */
 
 #contact-info {
@@ -380,6 +471,10 @@ nav button:hover::after {
 
 #contact-info h2 {
     color: white;
+}
+
+#contact-info > p {
+    line-height: 1.8;
 }
 
 .contact-details {
@@ -409,6 +504,7 @@ nav button:hover::after {
 .contact-box p {
     line-height: 1.7;
 }
+
 
 /* FOOTER */
 
@@ -457,9 +553,11 @@ footer a:hover {
     color: #C7D5ED;
 }
 
+
 /* ANIMATIONS */
 
 @keyframes heroAppear {
+
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -469,7 +567,9 @@ footer a:hover {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
+
 
 /* ACCESSIBILITY */
 
@@ -480,6 +580,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -487,7 +588,9 @@ a:focus-visible {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+
 }
+
 
 /* TABLET */
 
@@ -514,14 +617,13 @@ a:focus-visible {
         height: auto;
     }
 
-    .two-columns > div {
+    .two-columns > div,
+    .leadership-container > div {
         min-width: 0;
     }
 
-    .card {
-        min-width: 0;
-    }
 }
+
 
 /* MOBILE */
 
@@ -544,13 +646,15 @@ a:focus-visible {
     }
 
     #mobileMenu {
-        padding: 10px 5%;
         top: 74px;
+        max-height: calc(100vh - 74px);
+        padding: 10px 5%;
     }
 
     .cards,
     .stats,
     .two-columns,
+    .leadership-container,
     .contact-details,
     .footer-content {
         grid-template-columns: 1fr;
@@ -595,6 +699,18 @@ a:focus-visible {
         height: 280px;
     }
 
+    .leadership-container .about-image {
+        height: 320px;
+    }
+
+    .leader-details {
+        padding: 28px;
+    }
+
+    .leader-details h2 {
+        font-size: 27px;
+    }
+
     .school-banner {
         height: 200px;
     }
@@ -619,7 +735,9 @@ a:focus-visible {
         gap: 10px;
         text-align: center;
     }
+
 }
+
 
 /* SMALL MOBILE */
 
@@ -636,5 +754,5 @@ a:focus-visible {
     .main-button {
         padding: 12px 16px;
     }
+
 }
-mention here
