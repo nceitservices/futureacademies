@@ -1,42 +1,113 @@
 
-// NAVIGATION
+// GET ALL PAGE ELEMENTS
 
-function showPage(sectionId) {
+var pages = document.querySelectorAll(".page");
 
-    var target = document.getElementById(sectionId);
+var navigationButtons = document.querySelectorAll("[data-page]");
 
-    if (target) {
+var mobileMenu = document.getElementById("mobileMenu");
 
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+var menuButton = document.querySelector(".menu-button");
+
+
+// SHOW SELECTED PAGE
+
+function showPage(pageId, updateHistory = true) {
+
+    var selectedPage = document.getElementById(pageId);
+
+    // CHECK IF PAGE EXISTS
+
+    if (!selectedPage || !selectedPage.classList.contains("page")) {
+        return;
+    }
+
+    // HIDE ALL PAGES
+
+    pages.forEach(function(page) {
+
+        page.classList.remove("active");
+
+    });
+
+
+    // SHOW SELECTED PAGE
+
+    selectedPage.classList.add("active");
+
+
+    // UPDATE ACTIVE NAVIGATION BUTTON
+
+    navigationButtons.forEach(function(button) {
+
+        if (button.dataset.page === pageId) {
+
+            button.classList.add("active");
+
+        } else {
+
+            button.classList.remove("active");
+
+        }
+
+    });
+
+
+    // UPDATE BROWSER URL
+
+    if (updateHistory) {
+
+        history.pushState(
+            { page: pageId },
+            "",
+            "#" + pageId
+        );
 
     }
 
+
+    // CLOSE MOBILE MENU
+
     closeMenu();
+
+
+    // SCROLL TO TOP
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 }
 
 
-// MOBILE MENU
+// NAVIGATION BUTTONS
+
+navigationButtons.forEach(function(button) {
+
+    button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        var pageId = button.dataset.page;
+
+        showPage(pageId);
+
+    });
+
+});
+
+
+// MOBILE MENU OPEN AND CLOSE
 
 function toggleMenu() {
 
-    var menu = document.getElementById("mobileMenu");
-    var button = document.querySelector(".menu-button");
+    var isOpen = mobileMenu.classList.toggle("show");
 
-    if (menu.style.display === "block") {
-
-        closeMenu();
-
-    } else {
-
-        menu.style.display = "block";
-
-        button.setAttribute("aria-expanded", "true");
-
-    }
+    menuButton.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+    );
 
 }
 
@@ -45,35 +116,21 @@ function toggleMenu() {
 
 function closeMenu() {
 
-    var menu = document.getElementById("mobileMenu");
-    var button = document.querySelector(".menu-button");
+    mobileMenu.classList.remove("show");
 
-    if (menu) {
-        menu.style.display = "none";
-    }
-
-    if (button) {
-        button.setAttribute("aria-expanded", "false");
-    }
+    menuButton.setAttribute("aria-expanded", "false");
 
 }
 
 
-// CLOSE MENU WHEN CLICKING OUTSIDE
+// CLICK OUTSIDE TO CLOSE MENU
 
 document.addEventListener("click", function(event) {
 
-    var menu = document.getElementById("mobileMenu");
-    var button = document.querySelector(".menu-button");
-
-    if (!menu || !button) {
-        return;
-    }
-
     if (
-        menu.style.display === "block" &&
-        !menu.contains(event.target) &&
-        !button.contains(event.target)
+        mobileMenu.classList.contains("show") &&
+        !mobileMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
     ) {
 
         closeMenu();
@@ -83,13 +140,51 @@ document.addEventListener("click", function(event) {
 });
 
 
-// CLOSE MENU WITH ESCAPE KEY
+// CLOSE MENU USING ESCAPE KEY
 
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
 
         closeMenu();
+
+    }
+
+});
+
+
+// BROWSER BACK AND FORWARD BUTTONS
+
+window.addEventListener("popstate", function() {
+
+    var pageId = window.location.hash.substring(1);
+
+    if (pageId) {
+
+        showPage(pageId, false);
+
+    } else {
+
+        showPage("home", false);
+
+    }
+
+});
+
+
+// LOAD CORRECT PAGE WHEN WEBSITE OPENS
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    var pageId = window.location.hash.substring(1);
+
+    if (document.getElementById(pageId)?.classList.contains("page")) {
+
+        showPage(pageId, false);
+
+    } else {
+
+        showPage("home", false);
 
     }
 
