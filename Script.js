@@ -1,36 +1,38 @@
-// Scroll to the selected section
 
-        function showPage(pageName) {
+function showPage(pageName) {
 
-            var target = document.getElementById(pageName);
+    var target = document.getElementById(pageName);
 
-            if (target) {
-                target.scrollIntoView({ behavior: "smooth" });
-            }
+    if (target) {
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 
-            closeMenu();
-        }
-
-
-        // Open and close the mobile menu
-
-        function toggleMenu() {
-
-            var menu = document.getElementById("mobileMenu");
-
-            if (menu.style.display == "block") {
-                menu.style.display = "none";
-            } else {
-                menu.style.display = "block";
-            }
-
-        }
+    closeMenu();
+}
 
 
-        // Close the mobile menu
+// Mobile menu
 
-        function closeMenu() {
+function toggleMenu() {
 
-            document.getElementById("mobileMenu").style.display = "none";
+    var menu = document.getElementById("mobileMenu");
 
-        }
+    if (menu.style.display === "block") {
+        closeMenu();
+    } else {
+        menu.style.display = "block";
+    }
+
+}
+
+
+// Close mobile menu
+
+function closeMenu() {
+
+    document.getElementById("mobileMenu").style.display = "none";
+
+}
