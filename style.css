@@ -1,7 +1,5 @@
 
-/* =====================================
-   1. GLOBAL SETTINGS
-===================================== */
+/* 1. GLOBAL SETTING */
 
 :root {
     --primary: #132153;
@@ -30,9 +28,7 @@ body {
 }
 
 
-/* =====================================
-   2. ANIMATIONS
-===================================== */
+/* 2. ANIMATIOS */
 
 @keyframes pageFade {
     from {
@@ -55,9 +51,7 @@ body {
 }
 
 
-/* =====================================
-   3. HEADER
-===================================== */
+/* 3. HEADER */
 
 header {
     background: var(--white);
@@ -82,9 +76,7 @@ header:hover {
 }
 
 
-/* =====================================
-   4. DESKTOP MENU
-===================================== */
+/* 4. DESKTOP MENU */
 
 nav button {
     background: none;
@@ -103,9 +95,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   5. MOBILE MENU
-===================================== */
+/* 5. MOBILE MENU */
 
 .menu-button {
     display: none;
@@ -144,9 +134,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   6. PAGE NAVIGATION
-===================================== */
+/* 6. PAGE NAVIGATION */
 
 .page {
     display: block;
@@ -154,9 +142,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   7. HERO SECTION
-===================================== */
+/* 7. HERO SECTION */
 
 .hero {
     background: linear-gradient(
@@ -183,9 +169,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   8. MAIN BUTTONS
-===================================== */
+/* 8. MAIN BUTTONS */
 
 .main-button {
     background: var(--sand);
@@ -205,9 +189,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   9. GENERAL SECTIONS
-===================================== */
+/* 9. GENERAL SECTIONS */
 
 .section {
     padding: 55px 8%;
@@ -232,9 +214,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   10. CARDS
-===================================== */
+/* 10. CARDS */
 
 .cards {
     display: grid;
@@ -283,9 +263,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   11. PHOTOS AND IMAGES
-===================================== */
+/* 11. PHOTOS AND IMAGES */
 
 .photo {
     height: 400px;
@@ -327,9 +305,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   12. HOME PAGE STATISTICS
-===================================== */
+/* 12. HOME PAGE STATISTICS */
 
 .stats {
     display: grid;
@@ -356,9 +332,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   13. SCHOOL INFORMATION
-===================================== */
+/* 13. SCHOOL INFORMATION*/
 
 .school-info {
     background: var(--white);
@@ -378,9 +352,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   14. SCHOOL BANNER
-===================================== */
+/* 14. SCHOOL BANNER */
 
 .school-banner {
     height: 600px;
@@ -407,9 +379,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   15. ABOUT SECTION
-===================================== */
+/* 15. ABOUT SECTION */
 
 .two-columns {
     display: grid;
@@ -419,9 +389,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   16. BACK BUTTON
-===================================== */
+/* 16. BACK BUTTON */
 
 .back-button {
     background: var(--primary);
@@ -440,9 +408,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   17. CONTACT SECTION
-===================================== */
+/* 17. CONTACT SECTION */
 
 #contact-info {
     background: var(--primary);
@@ -473,9 +439,7 @@ nav button:hover {
 }
 
 
-/* =====================================
-   18. FOOTER
-===================================== */
+/* 18. FOOTER */
 
 footer {
     background: #0B1538;
@@ -522,9 +486,7 @@ footer a:hover {
 }
 
 
-/* =====================================
-   19. TABLET RESPONSIVE DESIGN
-===================================== */
+/* 19. TABLET RESPONSIVE DESIGN */
 
 @media (max-width: 850px) {
 
@@ -550,9 +512,7 @@ footer a:hover {
 }
 
 
-/* =====================================
-   20. MOBILE RESPONSIVE DESIGN
-===================================== */
+/* 20. MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 550px) {
 
@@ -641,9 +601,7 @@ footer a:hover {
 }
 
 
-/* =====================================
-   21. SMALL MOBILE DEVICES
-===================================== */
+/* 21. SMALL MOBILE DEVICES */
 
 @media (max-width: 360px) {
 
@@ -661,9 +619,7 @@ footer a:hover {
 }
 
 
-/* =====================================
-   22. ACCESSIBILITY
-===================================== */
+/* 22. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
