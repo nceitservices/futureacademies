@@ -1,17 +1,33 @@
 
-/* =====================================
-   SMOOTH WEBSITE ANIMATIONS
-===================================== */
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
 
-/* Smooth scrolling */
 html {
     scroll-behavior: smooth;
 }
 
-/* Page entrance */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --maroon: #5C0F28;
+    --dark: #2A0411;
+    --gold: #D5B56E;
+    --cream: #FAF8F5;
+    --light: #F5EEDF;
+}
+
 body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: #333;
     animation: pageFade 0.8s ease-in-out;
 }
+
+/* PAGE FADE */
 
 @keyframes pageFade {
     from {
@@ -22,146 +38,94 @@ body {
     }
 }
 
-/* Header transition */
+/* =========================================
+   HEADER
+========================================= */
+
 header {
-    transition: box-shadow 0.3s ease,
-                padding 0.3s ease;
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    transition: box-shadow 0.3s ease;
 }
 
 header:hover {
     box-shadow: 0 4px 15px rgba(42, 4, 17, 0.08);
 }
 
-/* Navigation hover effect */
+.logo {
+    width: 160px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* DESKTOP NAVIGATION */
+
 nav button {
+    background: none;
+    border: none;
+    padding: 12px;
+    color: var(--maroon);
+    font-size: 15px;
+    cursor: pointer;
     transition: all 0.3s ease;
 }
 
 nav button:hover {
+    background: var(--maroon);
+    color: white;
+    border-radius: 5px;
     transform: translateY(-2px);
 }
 
-/* Hero section entrance */
-.hero h1 {
-    animation: slideUp 0.9s ease both;
+/* MOBILE MENU BUTTON */
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--maroon);
+    cursor: pointer;
 }
 
-.hero p {
-    animation: slideUp 1.1s ease both;
-}
+/* MOBILE MENU */
 
-.hero .main-button {
-    animation: slideUp 1.3s ease both;
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Section heading effect */
-.section-title {
-    transition: color 0.3s ease;
-}
-
-/* Card hover effect */
-.card {
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(42, 4, 17, 0.12);
-    border-color: var(--gold);
-}
-
-/* Card heading effect */
-.card h2 {
-    transition: color 0.3s ease;
-}
-
-.card:hover h2 {
-    color: var(--gold);
-}
-
-/* Image hover effect */
-.photo img,
-.about-image img,
-.school-banner img {
-    transition: transform 0.6s ease;
-}
-
-.photo:hover img,
-.about-image:hover img,
-.school-banner:hover img {
-    transform: scale(1.035);
-}
-
-/* Buttons */
-.main-button,
-.card-button,
-.back-button {
-    transition: all 0.3s ease;
-}
-
-.main-button:hover,
-.card-button:hover,
-.back-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(42, 4, 17, 0.18);
-}
-
-/* Statistics hover */
-.stat {
-    transition: transform 0.3s ease,
-                background 0.3s ease;
-}
-
-.stat:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.18);
-}
-
-/* School information */
-.school-info {
-    transition: box-shadow 0.3s ease;
-}
-
-.school-info:hover {
-    box-shadow: 0 8px 22px rgba(42, 4, 17, 0.08);
-}
-
-/* Contact boxes */
-.contact-box {
-    transition: transform 0.3s ease,
-                background 0.3s ease;
-}
-
-.contact-box:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.06);
-}
-
-/* Footer links */
-footer a {
-    transition: color 0.3s ease,
-                transform 0.3s ease;
-}
-
-footer a:hover {
-    transform: translateX(5px);
-}
-
-/* Mobile menu */
 #mobileMenu {
+    display: none;
+    background: white;
+    padding: 15px;
+    position: sticky;
+    top: 92px;
+    z-index: 9;
+    border-bottom: 1px solid var(--gold);
+}
+
+#mobileMenu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: none;
+    text-align: left;
+    color: var(--maroon);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+#mobileMenu button:hover {
+    background: var(--light);
+    padding-left: 20px;
+}
+
+#mobileMenu[style*="block"] {
     animation: menuAppear 0.3s ease;
 }
 
@@ -176,13 +140,588 @@ footer a:hover {
     }
 }
 
-/* Accessibility: reduce animations when requested */
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+.page {
+    display: block;
+    scroll-margin-top: 90px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    background: linear-gradient(120deg, var(--dark), var(--maroon));
+    height: 800px;
+    color: white;
+    padding: 70px 8%;
+    border-bottom: 1px solid var(--gold);
+}
+
+.hero h1 {
+    font-size: 60px;
+    max-width: 750px;
+    animation: slideUp 0.9s ease both;
+}
+
+.hero p {
+    max-width: 1200px;
+    line-height: 1.7;
+    animation: slideUp 1.1s ease both;
+}
+
+.main-button {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 13px 22px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: all 0.3s ease;
+    animation: slideUp 1.3s ease both;
+}
+
+.main-button:hover {
+    background: white;
+    color: var(--maroon);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* HERO ANIMATION */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    color: var(--maroon);
+    transition: color 0.3s ease;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: var(--gold);
+    margin-top: 10px;
+    transition: width 0.4s ease;
+}
+
+.section-title:hover::after {
+    width: 90px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    padding: 40px;
+    border: 1px solid #E5D6B5;
+    border-top: 4px solid var(--maroon);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(42, 4, 17, 0.06);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(42, 4, 17, 0.12);
+    border-color: var(--gold);
+}
+
+.card h2 {
+    color: var(--maroon);
+    transition: color 0.3s ease;
+}
+
+.card:hover h2 {
+    color: #9A6D32;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.card-button {
+    background: var(--maroon);
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(42, 4, 17, 0.18);
+}
+
+/* =========================================
+   PHOTOS AND IMAGES
+========================================= */
+
+.photo {
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.photo:hover img {
+    transform: scale(1.035);
+}
+
+/* ABOUT IMAGE */
+
+.about-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.035);
+}
+
+/* =========================================
+   HOME PAGE STATISTICS
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.stat {
+    padding: 20px;
+    border: 0.01px solid var(--light);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.stat h2 {
+    color: var(--gold);
+}
+
+/* =========================================
+   SCHOOL INFORMATION
+========================================= */
+
+.school-info {
+    background: white;
+    padding: 30px;
+    border: 1px solid #E5D6B5;
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.school-info:hover {
+    box-shadow: 0 8px 22px rgba(42, 4, 17, 0.08);
+}
+
+.school-info h2 {
+    color: var(--maroon);
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.school-info li {
+    line-height: 2;
+}
+
+/* SCHOOL BANNER */
+
+.school-banner {
+    height: 600px;
+    background: var(--light);
+    color: var(--maroon);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.school-banner img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.school-banner:hover img {
+    transform: scale(1.035);
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    background: var(--maroon);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(42, 4, 17, 0.18);
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+#contact-info {
+    background: var(--dark);
+    color: white;
+    border-top: 5px solid var(--gold);
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-box {
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.contact-box h3 {
+    color: var(--gold);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #21030D;
+    color: white;
+    padding: 45px 8% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #6A4A51;
+}
+
+.footer-logo {
+    width: 160px;
+    height: 65px;
+    object-fit: contain;
+}
+
+footer h3 {
+    color: var(--gold);
+}
+
+footer a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--gold);
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    font-size: 13px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    nav {
+        display: none;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        height: auto;
+        min-height: 500px;
+    }
+
+    .two-columns > div {
+        min-width: 0;
+    }
+
+    .card {
+        min-width: 0;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 550px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 10px 5%;
+    }
+
+    .logo {
+        width: 135px;
+        height: 52px;
+        max-width: 70%;
+    }
+
+    .menu-button {
+        padding: 8px;
+    }
+
+    #mobileMenu {
+        padding: 10px 5%;
+        top: 74px;
+    }
+
+    /* SINGLE COLUMN LAYOUT */
+
+    .cards,
+    .stats,
+    .two-columns,
+    .contact-details,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* HERO */
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        padding: 40px 6%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        line-height: 1.25;
+        overflow-wrap: break-word;
+    }
+
+    .hero p {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .main-button {
+        max-width: 100%;
+        margin: 8px 6px 8px 0;
+    }
+
+    /* SECTIONS */
+
+    .section {
+        padding: 40px 6%;
+    }
+
+    /* CARDS */
+
+    .card {
+        padding: 25px;
+        min-width: 0;
+    }
+
+    /* PHOTOS */
+
+    .photo {
+        height: 250px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+    .school-banner {
+        height: 200px;
+    }
+
+    /* SCHOOL INFORMATION */
+
+    .school-info {
+        padding: 20px;
+        overflow-wrap: break-word;
+    }
+
+    .school-info ul {
+        padding-left: 22px;
+    }
+
+    /* CONTACT AND STATS */
+
+    .contact-box,
+    .stat {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 35px 6% 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .main-button {
+        padding: 12px 16px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 }
