@@ -3,50 +3,51 @@
 <html lang="en">
 
 <head>
+
+    <!-- Website information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Future Academies is a New Century Education company based in Abu Dhabi, offering school operations, consulting and training services.">
-
     <title>Future Academies | New Century Education</title>
 
+    <!-- Connect CSS file -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
-    <!-- HEADER -->
+
+    <!-- HEADER START -->
 
     <header>
 
-        <a href="#home" class="logo-link" data-page="home">
-            <img src="Future Academies - Navy - logo.png"
-                 class="logo"
-                 alt="Future Academies Logo">
+        <!-- Website Logo -->
+        <a href="#home" class="logo-link">
+            <img src="Future Academies - Navy - logo.png" alt="Future Academies Logo">
         </a>
 
-        <nav aria-label="Main navigation">
+        <!-- Desktop Navigation -->
+        <nav>
 
-            <button class="nav-button active" data-page="home">Home</button>
+            <button data-page="home">Home</button>
 
-            <button class="nav-button" data-page="schools">What we do</button>
+            <button data-page="schools">What we do</button>
 
-            <button class="nav-button" data-page="leadership">Our Leadership Team</button>
+            <button data-page="leadership">Our Leadership Team</button>
 
-            <button class="nav-button" data-page="contact-info">Contact</button>
+            <button data-page="contact-info">Contact</button>
 
         </nav>
 
-        <button class="menu-button"
-                onclick="toggleMenu()"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mobileMenu">
+        <!-- Mobile Menu Button -->
+        <button class="menu-button" onclick="toggleMenu()">
             ☰
         </button>
 
@@ -55,7 +56,7 @@
 
     <!-- MOBILE MENU -->
 
-    <div id="mobileMenu" aria-label="Mobile navigation">
+    <div id="mobileMenu">
 
         <button data-page="home">Home</button>
 
@@ -68,11 +69,14 @@
     </div>
 
 
-    <!-- HOME SECTION -->
+    <!-- MAIN WEBSITE CONTENT -->
 
     <main>
 
-        <section id="home" class="page hero">
+
+        <!-- HOME SECTION -->
+
+        <section id="home" class="hero">
 
             <h1>Empowering minds, shaping futures.</h1>
 
@@ -85,6 +89,9 @@
                 established in Abu Dhabi to acquire and operate schools
                 and to offer consulting and training services.
             </p>
+
+
+            <!-- Home Buttons -->
 
             <div class="hero-buttons">
 
@@ -99,23 +106,34 @@
             </div>
 
 
-            <!-- STATS -->
+            <!-- Company Information -->
 
             <div class="stats">
 
                 <div class="stat">
+
                     <h2>New Century Education</h2>
+
                     <p>Our parent company</p>
+
                 </div>
 
+
                 <div class="stat">
+
                     <h2>Abu Dhabi</h2>
+
                     <p>Where we are based</p>
+
                 </div>
 
+
                 <div class="stat">
+
                     <h2>3 Services</h2>
+
                     <p>School operations, consulting and training</p>
+
                 </div>
 
             </div>
@@ -123,15 +141,21 @@
         </section>
 
 
+
         <!-- ABOUT SECTION -->
 
         <section class="section two-columns">
+
+            <!-- About Image -->
 
             <div class="about-image">
 
                 <img src="fa.jpeg" alt="Future Academies">
 
             </div>
+
+
+            <!-- About Text -->
 
             <div>
 
@@ -146,12 +170,14 @@
                     of running schools in the UAE.
                 </p>
 
+
                 <h3>Our Mission</h3>
 
                 <p>
                     To empower learners and educators with the
                     schools, skills and support they need to succeed.
                 </p>
+
 
                 <h3>Our Vision</h3>
 
@@ -165,9 +191,10 @@
         </section>
 
 
-        <!-- WHAT WE DO -->
 
-        <section id="schools" class="page section">
+        <!-- WHAT WE DO SECTION -->
+
+        <section id="schools" class="section">
 
             <h2 class="section-title">What we do</h2>
 
@@ -176,7 +203,11 @@
                 established to grow the group's work in education.
             </p>
 
+
+            <!-- Three Service Cards -->
+
             <div class="cards">
+
 
                 <div class="card">
 
@@ -189,6 +220,7 @@
 
                 </div>
 
+
                 <div class="card">
 
                     <h2>Consulting</h2>
@@ -199,6 +231,7 @@
                     </p>
 
                 </div>
+
 
                 <div class="card">
 
@@ -211,12 +244,14 @@
 
                 </div>
 
+
             </div>
 
         </section>
 
 
-        <!-- OUR VALUES -->
+
+        <!-- OUR VALUES SECTION -->
 
         <section class="section">
 
@@ -227,7 +262,9 @@
                 and confidence to do their best work.
             </p>
 
+
             <div class="cards">
+
 
                 <div class="card">
 
@@ -240,6 +277,7 @@
 
                 </div>
 
+
                 <div class="card">
 
                     <h2>Transformation</h2>
@@ -251,24 +289,33 @@
 
                 </div>
 
+
             </div>
 
         </section>
 
 
-        <!-- LEADERSHIP -->
 
-        <section id="leadership" class="page section">
+        <!-- LEADERSHIP SECTION -->
+
+        <section id="leadership" class="section">
 
             <h2 class="section-title">Our Leadership Team</h2>
 
+
             <div class="leadership-container">
+
+
+                <!-- Leader Image -->
 
                 <div class="leader-image">
 
                     <img src="dina.jpg" alt="Dina Khuffash">
 
                 </div>
+
+
+                <!-- Leader Information -->
 
                 <div class="leader-details">
 
@@ -289,14 +336,16 @@
 
                 </div>
 
+
             </div>
 
         </section>
 
 
-        <!-- CONTACT -->
 
-        <section id="contact-info" class="page section">
+        <!-- CONTACT SECTION -->
+
+        <section id="contact-info" class="section">
 
             <h2 class="section-title">Get in touch</h2>
 
@@ -305,7 +354,9 @@
                 We would be glad to hear from you.
             </p>
 
+
             <div class="contact-details">
+
 
                 <div class="contact-box">
 
@@ -319,6 +370,7 @@
 
                 </div>
 
+
                 <div class="contact-box">
 
                     <h3>Phone & Hours</h3>
@@ -331,6 +383,7 @@
 
                 </div>
 
+
                 <div class="contact-box">
 
                     <h3>Email</h3>
@@ -339,18 +392,25 @@
 
                 </div>
 
+
             </div>
 
         </section>
 
+
     </main>
+
 
 
     <!-- FOOTER -->
 
     <footer>
 
+
         <div class="footer-content">
+
+
+            <!-- Company Information -->
 
             <div>
 
@@ -365,7 +425,7 @@
             </div>
 
 
-            <!-- QUICK LINKS -->
+            <!-- Quick Links -->
 
             <div>
 
@@ -382,7 +442,7 @@
             </div>
 
 
-            <!-- CONTACT DETAILS -->
+            <!-- Contact Information -->
 
             <div>
 
@@ -400,8 +460,11 @@
 
             </div>
 
+
         </div>
 
+
+        <!-- Copyright -->
 
         <div class="footer-bottom">
 
@@ -411,10 +474,14 @@
 
         </div>
 
+
     </footer>
 
+
+    <!-- Connect JavaScript -->
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
