@@ -1,108 +1,107 @@
 
-// GET ELEMENTS
+// 1. GET HTML ELEMENTS
 
-var navigationButtons = document.querySelectorAll("[data-page]");
+var buttons = document.querySelectorAll("[data-page]");
+
 var mobileMenu = document.getElementById("mobileMenu");
-var menuButton = document.querySelector(".menu-button");
 
 
-// SHOW SECTION
+// 2. NAVIGATION FUNCTION
 
-function showPage(pageId, updateHistory = true) {
+function showSection(sectionName) {
 
-    var selectedSection = document.getElementById(pageId);
+    // Find the selected section
 
-    // CHECK SECTION
+    var section = document.getElementById(sectionName);
 
-    if (!selectedSection) {
-        return;
+    // Check if the section exists
+
+    if (section) {
+
+        // Scroll to the selected section
+
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
+
+        // Change the URL
+
+        history.pushState(null, "", "#" + sectionName);
+
     }
 
-    // CLOSE MOBILE MENU
+    // Close mobile menu
 
     closeMenu();
 
-    // UPDATE ACTIVE NAVIGATION
 
-    navigationButtons.forEach(function(button) {
+    // Highlight selected navigation button
 
-        button.classList.toggle(
-            "active",
-            button.dataset.page === pageId
-        );
+    buttons.forEach(function(button) {
 
-    });
+        if (button.getAttribute("data-page") === sectionName) {
 
-    // UPDATE URL
+            button.classList.add("active");
 
-    if (updateHistory && window.location.hash !== "#" + pageId) {
+        } else {
 
-        history.pushState(
-            { page: pageId },
-            "",
-            "#" + pageId
-        );
+            button.classList.remove("active");
 
-    }
+        }
 
-    // SCROLL TO SECTION
-
-    selectedSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
     });
 
 }
 
 
-// NAVIGATION BUTTONS
+// 3. ADD CLICK EVENT TO NAVIGATION BUTTONS
 
-navigationButtons.forEach(function(button) {
+buttons.forEach(function(button) {
 
     button.addEventListener("click", function(event) {
 
+        // Stop the default link action
+
         event.preventDefault();
 
-        var pageId = button.dataset.page;
+        // Get section name
 
-        showPage(pageId);
+        var sectionName = button.getAttribute("data-page");
+
+        // Open selected section
+
+        showSection(sectionName);
 
     });
 
 });
 
 
-// OPEN MOBILE MENU
+// 4. OPEN MOBILE MENU
 
 function toggleMenu() {
 
-    var isOpen = mobileMenu.classList.toggle("show");
-
-    menuButton.setAttribute(
-        "aria-expanded",
-        isOpen ? "true" : "false"
-    );
+    mobileMenu.classList.toggle("show");
 
 }
 
 
-// CLOSE MOBILE MENU
+// 5. CLOSE MOBILE MENU
 
 function closeMenu() {
 
     mobileMenu.classList.remove("show");
 
-    menuButton.setAttribute("aria-expanded", "false");
-
 }
 
 
-// CLICK OUTSIDE TO CLOSE
+// 6. CLOSE MENU WHEN CLICKING OUTSIDE
 
 document.addEventListener("click", function(event) {
 
+    var menuButton = document.querySelector(".menu-button");
+
     if (
-        mobileMenu.classList.contains("show") &&
         !mobileMenu.contains(event.target) &&
         !menuButton.contains(event.target)
     ) {
@@ -114,7 +113,7 @@ document.addEventListener("click", function(event) {
 });
 
 
-// CLOSE USING ESCAPE KEY
+// 7. CLOSE MENU USING ESCAPE KEY
 
 document.addEventListener("keydown", function(event) {
 
@@ -127,38 +126,50 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// BROWSER BACK AND FORWARD
+// 8. BROWSER BACK AND FORWARD BUTTONS
 
 window.addEventListener("popstate", function() {
 
-    var pageId = window.location.hash.substring(1);
+    var sectionName = window.location.hash.substring(1);
 
-    if (document.getElementById(pageId)) {
+    if (sectionName === "") {
 
-        showPage(pageId, false);
+        sectionName = "home";
 
-    } else {
+    }
 
-        showPage("home", false);
+    // Find and open the section
+
+    var section = document.getElementById(sectionName);
+
+    if (section) {
+
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
 
     }
 
 });
 
 
-// LOAD WEBSITE
+// 9. OPEN SECTION WHEN WEBSITE LOADS
 
-document.addEventListener("DOMContentLoaded", function() {
+window.addEventListener("load", function() {
 
-    var pageId = window.location.hash.substring(1);
+    var sectionName = window.location.hash.substring(1);
 
-    if (document.getElementById(pageId)) {
+    if (sectionName === "") {
 
-        showPage(pageId, false);
+        sectionName = "home";
 
-    } else {
+    }
 
-        window.scrollTo(0, 0);
+    var section = document.getElementById(sectionName);
+
+    if (section) {
+
+        section.scrollIntoView();
 
     }
 
