@@ -1,5 +1,9 @@
+
+/* GENERAL */
+
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 95px;
 }
 
 * {
@@ -35,8 +39,13 @@ header {
     border-bottom: 2px solid var(--blue);
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     box-shadow: 0 3px 15px rgba(19, 33, 83, 0.06);
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
 }
 
 .logo {
@@ -110,7 +119,7 @@ nav button.active {
     width: 100%;
     max-height: calc(100vh - 84px);
     overflow-y: auto;
-    z-index: 99;
+    z-index: 999;
     border-bottom: 2px solid var(--blue);
     box-shadow: 0 5px 15px rgba(19, 33, 83, 0.08);
 }
@@ -139,13 +148,11 @@ nav button.active {
 }
 
 
-/* PAGE NAVIGATION */
-.arabic{
-    color: var(--cream: #F7FAFD);
-}    
+/* ONE PAGE LAYOUT */
 
 .page {
-    display: none;
+    display: block;
+    width: 100%;
 }
 
 .page.active {
@@ -177,8 +184,8 @@ nav button.active {
 .hero .arabic {
     color: var(--sand);
     font-size: 25px;
+    text-align: right;
     direction: rtl;
-    text-align: left;
 }
 
 .hero p {
@@ -225,14 +232,14 @@ nav button.active {
 
 .stat {
     padding: 22px;
-    border: 1px solid rgba(173,220,254,0.4);
-    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(173, 220, 254, 0.4);
+    background: rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     transition: all 0.3s ease;
 }
 
 .stat:hover {
-    background: rgba(173,220,254,0.15);
+    background: rgba(173, 220, 254, 0.15);
     transform: translateY(-5px);
 }
 
@@ -250,6 +257,7 @@ nav button.active {
 
 .section {
     padding: 65px 8%;
+    scroll-margin-top: 90px;
 }
 
 .section-title {
@@ -291,7 +299,7 @@ nav button.active {
 .card:hover {
     transform: translateY(-8px);
     border-top-color: var(--sand);
-    box-shadow: 0 12px 28px rgba(19,33,83,0.13);
+    box-shadow: 0 12px 28px rgba(19, 33, 83, 0.13);
 }
 
 .card h2 {
@@ -304,23 +312,7 @@ nav button.active {
 }
 
 
-/* IMAGES */
-
-.photo {
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+/* ABOUT IMAGE */
 
 .about-image {
     width: 100%;
@@ -343,7 +335,7 @@ nav button.active {
 }
 
 
-/* ABOUT */
+/* ABOUT SECTION */
 
 .two-columns {
     display: grid;
@@ -375,9 +367,19 @@ nav button.active {
     align-items: center;
 }
 
-.leadership-container .about-image {
+.leader-image {
+    width: 100%;
     height: 480px;
+    overflow: hidden;
+    border-radius: 12px;
     background: white;
+    box-shadow: var(--shadow);
+}
+
+.leader-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .leader-details {
@@ -431,7 +433,7 @@ nav button.active {
     min-height: 450px;
 }
 
-#contact-info h2 {
+#contact-info .section-title {
     color: white;
 }
 
@@ -448,14 +450,14 @@ nav button.active {
 
 .contact-box {
     padding: 25px;
-    border: 1px solid rgba(173,220,254,0.5);
+    border: 1px solid rgba(173, 220, 254, 0.5);
     border-radius: 10px;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     transition: all 0.3s ease;
 }
 
 .contact-box:hover {
-    background: rgba(173,220,254,0.12);
+    background: rgba(173, 220, 254, 0.12);
     transform: translateY(-5px);
 }
 
@@ -572,6 +574,7 @@ a:focus-visible {
     .hero {
         min-height: 500px;
     }
+
 }
 
 
@@ -644,15 +647,11 @@ a:focus-visible {
         padding: 25px;
     }
 
-    .photo {
-        height: 250px;
-    }
-
     .about-image {
         height: 280px;
     }
 
-    .leadership-container .about-image {
+    .leader-image {
         height: 320px;
     }
 
@@ -673,6 +672,7 @@ a:focus-visible {
         gap: 10px;
         text-align: center;
     }
+
 }
 
 
@@ -691,4 +691,5 @@ a:focus-visible {
     .main-button {
         padding: 12px 16px;
     }
+
 }
