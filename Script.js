@@ -1,60 +1,41 @@
-// GET ALL PAGE ELEMENTS
 
-var pages = document.querySelectorAll(".page");
+// GET ELEMENTS
 
 var navigationButtons = document.querySelectorAll("[data-page]");
-
-var mobileMenu = document.getElementById("mobileMenu"); 
-
+var mobileMenu = document.getElementById("mobileMenu");
 var menuButton = document.querySelector(".menu-button");
 
 
-// SHOW SELECTED PAGE
+// SHOW SECTION
 
 function showPage(pageId, updateHistory = true) {
 
-    var selectedPage = document.getElementById(pageId);
+    var selectedSection = document.getElementById(pageId);
 
-    // CHECK IF PAGE EXISTS
+    // CHECK SECTION
 
-    if (!selectedPage || !selectedPage.classList.contains("page")) {
+    if (!selectedSection) {
         return;
     }
 
-    // HIDE ALL PAGES
+    // CLOSE MOBILE MENU
 
-    pages.forEach(function(page) {
+    closeMenu();
 
-        page.classList.remove("active");
-
-    });
-
-
-    // SHOW SELECTED PAGE
-
-    selectedPage.classList.add("active");
-
-
-    // UPDATE ACTIVE NAVIGATION BUTTON
+    // UPDATE ACTIVE NAVIGATION
 
     navigationButtons.forEach(function(button) {
 
-        if (button.dataset.page === pageId) {
-
-            button.classList.add("active");
-
-        } else {
-
-            button.classList.remove("active");
-
-        }
+        button.classList.toggle(
+            "active",
+            button.dataset.page === pageId
+        );
 
     });
 
+    // UPDATE URL
 
-    // UPDATE BROWSER URL
-
-    if (updateHistory) {
+    if (updateHistory && window.location.hash !== "#" + pageId) {
 
         history.pushState(
             { page: pageId },
@@ -64,17 +45,11 @@ function showPage(pageId, updateHistory = true) {
 
     }
 
+    // SCROLL TO SECTION
 
-    // CLOSE MOBILE MENU
-
-    closeMenu();
-
-
-    // SCROLL TO TOP
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    selectedSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
 
 }
@@ -97,7 +72,7 @@ navigationButtons.forEach(function(button) {
 });
 
 
-// MOBILE MENU OPEN AND CLOSE
+// OPEN MOBILE MENU
 
 function toggleMenu() {
 
@@ -122,7 +97,7 @@ function closeMenu() {
 }
 
 
-// CLICK OUTSIDE TO CLOSE MENU
+// CLICK OUTSIDE TO CLOSE
 
 document.addEventListener("click", function(event) {
 
@@ -139,7 +114,7 @@ document.addEventListener("click", function(event) {
 });
 
 
-// CLOSE MENU USING ESCAPE KEY
+// CLOSE USING ESCAPE KEY
 
 document.addEventListener("keydown", function(event) {
 
@@ -152,13 +127,13 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// BROWSER BACK AND FORWARD BUTTONS
+// BROWSER BACK AND FORWARD
 
 window.addEventListener("popstate", function() {
 
     var pageId = window.location.hash.substring(1);
 
-    if (pageId) {
+    if (document.getElementById(pageId)) {
 
         showPage(pageId, false);
 
@@ -171,21 +146,20 @@ window.addEventListener("popstate", function() {
 });
 
 
-// LOAD CORRECT PAGE WHEN WEBSITE OPENS
+// LOAD WEBSITE
 
-window.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
 
     var pageId = window.location.hash.substring(1);
 
-    if (document.getElementById(pageId)?.classList.contains("page")) {
+    if (document.getElementById(pageId)) {
 
         showPage(pageId, false);
 
     } else {
 
-        showPage("home", false);
+        window.scrollTo(0, 0);
 
     }
 
 });
-navigation buttns and header qouckifix isuue
