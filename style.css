@@ -321,9 +321,6 @@ nav button.active {
     width: 100%;
     height: 400px;
     overflow: hidden;
-    border-radius: 12px;
-    background: #EAF5FD;
-    box-shadow: var(--shadow);
 }
 
 .about-image img {
