@@ -2,51 +2,46 @@
 // 1. GET HTML ELEMENTS
 
 var buttons = document.querySelectorAll("[data-page]");
-
 var mobileMenu = document.getElementById("mobileMenu");
+var menuButton = document.querySelector(".menu-button");
 
 
 // 2. NAVIGATION FUNCTION
 
 function showSection(sectionName) {
 
-    // Find the selected section
-
     var section = document.getElementById(sectionName);
 
-    // Check if the section exists
+    if (!section) {
+        console.error("Section not found:", sectionName);
+        return;
+    }
 
-    if (section) {
+    // Scroll to selected section
 
-        // Scroll to the selected section
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-        section.scrollIntoView({
-            behavior: "smooth"
-        });
+    // Update URL without creating duplicate history entries
 
-        // Change the URL
-
+    if (window.location.hash !== "#" + sectionName) {
         history.pushState(null, "", "#" + sectionName);
-
     }
 
     // Close mobile menu
 
     closeMenu();
 
-
     // Highlight selected navigation button
 
     buttons.forEach(function(button) {
 
         if (button.getAttribute("data-page") === sectionName) {
-
             button.classList.add("active");
-
         } else {
-
             button.classList.remove("active");
-
         }
 
     });
@@ -54,21 +49,15 @@ function showSection(sectionName) {
 }
 
 
-// 3. ADD CLICK EVENT TO NAVIGATION BUTTONS
+// 3. NAVIGATION BUTTON CLICK EVENTS
 
 buttons.forEach(function(button) {
 
     button.addEventListener("click", function(event) {
 
-        // Stop the default link action
-
         event.preventDefault();
 
-        // Get section name
-
-        var sectionName = button.getAttribute("data-page");
-
-        // Open selected section
+        var sectionName = this.getAttribute("data-page");
 
         showSection(sectionName);
 
@@ -81,7 +70,9 @@ buttons.forEach(function(button) {
 
 function toggleMenu() {
 
-    mobileMenu.classList.toggle("show");
+    if (mobileMenu) {
+        mobileMenu.classList.toggle("show");
+    }
 
 }
 
@@ -90,7 +81,9 @@ function toggleMenu() {
 
 function closeMenu() {
 
-    mobileMenu.classList.remove("show");
+    if (mobileMenu) {
+        mobileMenu.classList.remove("show");
+    }
 
 }
 
@@ -99,7 +92,7 @@ function closeMenu() {
 
 document.addEventListener("click", function(event) {
 
-    var menuButton = document.querySelector(".menu-button");
+    if (!mobileMenu || !menuButton) return;
 
     if (
         !mobileMenu.contains(event.target) &&
@@ -118,9 +111,7 @@ document.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
-
         closeMenu();
-
     }
 
 });
@@ -130,22 +121,24 @@ document.addEventListener("keydown", function(event) {
 
 window.addEventListener("popstate", function() {
 
-    var sectionName = window.location.hash.substring(1);
-
-    if (sectionName === "") {
-
-        sectionName = "home";
-
-    }
-
-    // Find and open the section
+    var sectionName = window.location.hash.substring(1) || "home";
 
     var section = document.getElementById(sectionName);
 
     if (section) {
 
         section.scrollIntoView({
-            behavior: "smooth"
+            behavior: "smooth",
+            block: "start"
+        });
+
+        buttons.forEach(function(button) {
+
+            button.classList.toggle(
+                "active",
+                button.getAttribute("data-page") === sectionName
+            );
+
         });
 
     }
@@ -157,20 +150,18 @@ window.addEventListener("popstate", function() {
 
 window.addEventListener("load", function() {
 
-    var sectionName = window.location.hash.substring(1);
-
-    if (sectionName === "") {
-
-        sectionName = "home";
-
-    }
+    var sectionName = window.location.hash.substring(1) || "home";
 
     var section = document.getElementById(sectionName);
 
     if (section) {
 
-        section.scrollIntoView();
+        section.scrollIntoView({
+            behavior: "instant",
+            block: "start"
+        });
 
     }
 
 });
+
