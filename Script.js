@@ -5,9 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var mobileMenu = document.getElementById("mobileMenu");
     var menuButton = document.querySelector(".menu-button");
- 
+
     var sections = document.querySelectorAll(
-        "#home, #schools, #leadership, #contact-info"
+        "#home, #about, #schools, #leadership, #contact-info"
     );
 
 
