@@ -1,161 +1,147 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. GET HTML ELEMENTS
+    // MOBILE MENU
 
     var mobileMenu = document.getElementById("mobileMenu");
-    var menuButton = document.querySelector(".menu-button");
 
-    var sections = document.querySelectorAll(
-        "#home, #about, #values, #schools, #leadership, #contact-info"
-    );
-
-
-    // 2. MOBILE MENU FUNCTION
 
     window.toggleMenu = function () {
-
-        if (mobileMenu) {
-            mobileMenu.classList.toggle("show");
-        }
-
+        mobileMenu.classList.toggle("show");
     };
 
-
-    // 3. CLOSE MOBILE MENU
 
     window.closeMenu = function () {
-
-        if (mobileMenu) {
-            mobileMenu.classList.remove("show");
-        }
-
+        mobileMenu.classList.remove("show");
     };
 
 
-    // 4. NAVIGATION FUNCTION
+    // NAVIGATION
 
-    function navigateToSection(sectionName, updateHistory) {
+    function navigateToSection(sectionName) {
 
         var section = document.getElementById(sectionName);
 
-        if (!section) {
-            console.error("Section not found:", sectionName);
-            return;
-        }
+        if (section) {
 
-        if (updateHistory && location.hash !== "#" + sectionName) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            // Update URL
             history.pushState(null, "", "#" + sectionName);
+
+            // Close mobile menu
+            closeMenu();
+
+            // Update active button
+            updateActiveLink(sectionName);
         }
-
-        section.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-        closeMenu();
-
-        updateActiveLink(sectionName);
-
     }
 
 
-    // 5. UPDATE ACTIVE NAVIGATION
+    // ACTIVE NAVIGATION
 
     function updateActiveLink(sectionName) {
 
-        document.querySelectorAll("[data-page]").forEach(function (link) {
+        document.querySelectorAll("[data-page]").forEach(function (button) {
 
-            link.classList.toggle(
+            button.classList.toggle(
                 "active",
-                link.getAttribute("data-page") === sectionName
+                button.getAttribute("data-page") === sectionName
             );
 
         });
-
     }
 
 
-    // 6. HANDLE ALL NAVIGATION BUTTONS AND LINKS
-
-    document.querySelectorAll("[data-page], .logo-link").forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            event.preventDefault();
-
-            var sectionName = link.getAttribute("data-page");
-
-            // Logo navigates to Home
-            if (link.classList.contains("logo-link")) {
-                sectionName = "home";
-            }
-
-            navigateToSection(sectionName, true);
-
-        });
-
-    });
-
-
-    // 7. CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+    // ALL BUTTONS AND LINKS
 
     document.addEventListener("click", function (event) {
 
+        var link = event.target.closest("[data-page], .logo-link");
+
+        if (!link) {
+            return;
+        }
+
+        event.preventDefault();
+
+        var sectionName = link.getAttribute("data-page");
+
+        // Logo goes to Home
+        if (link.classList.contains("logo-link")) {
+            sectionName = "home";
+        }
+
+        navigateToSection(sectionName);
+
+    });
+
+
+    // CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+
+    document.addEventListener("click", function (event) {
+
+        var menuButton = document.querySelector(".menu-button");
+
         if (
             mobileMenu &&
-            menuButton &&
             !mobileMenu.contains(event.target) &&
             !menuButton.contains(event.target)
         ) {
-
-            closeMenu();
-
-        }
-
-    });
-
-
-    // 8. CLOSE MENU USING ESCAPE KEY
-
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape") {
             closeMenu();
         }
 
     });
 
 
-    // 9. BROWSER BACK AND FORWARD BUTTONS
+    // BROWSER BACK AND FORWARD
 
     window.addEventListener("popstate", function () {
 
         var sectionName = location.hash.substring(1) || "home";
 
-        navigateToSection(sectionName, false);
+        var section = document.getElementById(sectionName);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            updateActiveLink(sectionName);
+        }
 
     });
 
 
-    // 10. OPEN SECTION WHEN WEBSITE LOADS
+    // OPEN SECTION WHEN WEBSITE LOADS
 
     var initialSection = location.hash.substring(1) || "home";
 
-    if (document.getElementById(initialSection)) {
+    var section = document.getElementById(initialSection);
 
+    if (section) {
         setTimeout(function () {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
-            navigateToSection(initialSection, false);
-
+            updateActiveLink(initialSection);
         }, 100);
-
     }
 
 
-    // 11. UPDATE ACTIVE LINK WHILE SCROLLING
+    // UPDATE ACTIVE BUTTON WHILE SCROLLING
 
     window.addEventListener("scroll", function () {
+
+        var sections = document.querySelectorAll(
+            "#home, #about, #values, #schools, #leadership, #contact-info"
+        );
 
         var currentSection = "home";
 
@@ -167,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // Values section uses About as its navigation link
+        // Values section uses the About navigation button
         if (currentSection === "values") {
             currentSection = "about";
         }
