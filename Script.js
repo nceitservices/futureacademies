@@ -6,8 +6,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var mobileMenu = document.getElementById("mobileMenu");
     var menuButton = document.querySelector(".menu-button");
 
-    // Get ALL navigation buttons and links
-    var navigationLinks = document.querySelectorAll("[data-page]");
+    var sections = document.querySelectorAll(
+        "#home, #schools, #leadership, #contact-info"
+    );
 
 
     // 2. MOBILE MENU FUNCTION
@@ -43,88 +44,79 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Smooth scroll to selected section
-
         section.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
 
-        // Update URL
-
-        if (updateHistory && window.location.hash !== "#" + sectionName) {
+        if (updateHistory) {
             history.pushState(null, "", "#" + sectionName);
         }
 
-        // Close mobile menu
-
         closeMenu();
-
-        // Highlight active navigation button
 
         updateActiveLink(sectionName);
 
     }
 
 
-    // 5. UPDATE ACTIVE NAVIGATION LINK
+    // 5. UPDATE ACTIVE NAVIGATION
 
     function updateActiveLink(sectionName) {
 
-        navigationLinks.forEach(function (link) {
+        document.querySelectorAll("[data-page]").forEach(function (link) {
 
-            var linkSection = link.getAttribute("data-page");
+            link.classList.toggle(
+                "active",
+                link.getAttribute("data-page") === sectionName
+            );
 
-            if (!linkSection) {
-                linkSection = link.getAttribute("href");
-                linkSection = linkSection ? linkSection.substring(1) : "";
-            }
+        });
 
-            if (linkSection === sectionName) {
-                link.classList.add("active");
-            } else {
-                link.classList.remove("active");
-            }
+        document.querySelectorAll("a[href^='#']").forEach(function (link) {
+
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + sectionName
+            );
 
         });
 
     }
 
 
-    // 6. NAVIGATION CLICK EVENTS
+    // 6. HANDLE ALL NAVIGATION BUTTONS AND LINKS
 
-    navigationLinks.forEach(function (link) {
+    document.addEventListener("click", function (event) {
 
-        link.addEventListener("click", function (event) {
+        var clickedElement = event.target.closest(
+            "[data-page], a[href^='#']"
+        );
 
-            var sectionName = this.getAttribute("data-page");
+        if (!clickedElement) return;
 
-            // Support normal anchor links too
+        var sectionName = clickedElement.getAttribute("data-page");
 
-            if (!sectionName) {
+        if (!sectionName) {
 
-                var target = this.getAttribute("href");
+            var href = clickedElement.getAttribute("href");
 
-                if (target && target.startsWith("#")) {
-                    sectionName = target.substring(1);
-                }
+            sectionName = href.substring(1);
 
-            }
+        }
 
-            if (sectionName && document.getElementById(sectionName)) {
+        if (document.getElementById(sectionName)) {
 
-                event.preventDefault();
+            event.preventDefault();
 
-                navigateToSection(sectionName, true);
+            navigateToSection(sectionName, true);
 
-            }
-
-        });
+        }
 
     });
 
 
-    // 7. CLOSE MENU WHEN CLICKING OUTSIDE
+    // 7. CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
 
     document.addEventListener("click", function (event) {
 
@@ -157,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("popstate", function () {
 
-        var sectionName = window.location.hash.substring(1) || "home";
+        var sectionName = location.hash.substring(1) || "home";
 
         navigateToSection(sectionName, false);
 
@@ -166,7 +158,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 10. OPEN SECTION WHEN WEBSITE LOADS
 
-    var initialSection = window.location.hash.substring(1) || "home";
+    var initialSection = location.hash.substring(1) || "home";
 
     if (document.getElementById(initialSection)) {
 
@@ -181,19 +173,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 11. UPDATE ACTIVE LINK WHILE SCROLLING
 
-    var sections = document.querySelectorAll(
-        "#home, #schools, #leadership, #contact-info"
-    );
-
     window.addEventListener("scroll", function () {
 
         var currentSection = "home";
 
         sections.forEach(function (section) {
 
-            var sectionTop = section.getBoundingClientRect().top;
-
-            if (sectionTop <= 150) {
+            if (section.getBoundingClientRect().top <= 150) {
                 currentSection = section.id;
             }
 
