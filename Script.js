@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var menuButton = document.querySelector(".menu-button");
 
     var sections = document.querySelectorAll(
-        "#home, #schools, #about, #leadership, #contact-info"
+        "#home, #about, #values, #schools, #leadership, #contact-info"
     );
 
 
@@ -44,14 +44,14 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (updateHistory && location.hash !== "#" + sectionName) {
+            history.pushState(null, "", "#" + sectionName);
+        }
+
         section.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
-
-        if (updateHistory) {
-            history.pushState(null, "", "#" + sectionName);
-        }
 
         closeMenu();
 
@@ -78,11 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 6. HANDLE ALL NAVIGATION BUTTONS AND LINKS
 
-    var navigationLinks = document.querySelectorAll(
-        "[data-page], .logo-link"
-    );
-
-    navigationLinks.forEach(function (link) {
+    document.querySelectorAll("[data-page], .logo-link").forEach(function (link) {
 
         link.addEventListener("click", function (event) {
 
@@ -90,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             var sectionName = link.getAttribute("data-page");
 
-            // Logo should navigate to Home
+            // Logo navigates to Home
             if (link.classList.contains("logo-link")) {
                 sectionName = "home";
             }
@@ -170,6 +166,11 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
+        // Values section uses About as its navigation link
+        if (currentSection === "values") {
+            currentSection = "about";
+        }
 
         updateActiveLink(currentSection);
 
