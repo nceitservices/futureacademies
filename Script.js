@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var menuButton = document.querySelector(".menu-button");
 
     var sections = document.querySelectorAll(
-        "#home, #about, #schools, #leadership, #contact-info"
+        "#home, #schools, #about, #leadership, #contact-info"
     );
 
 
@@ -73,45 +73,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        document.querySelectorAll("a[href^='#']").forEach(function (link) {
-
-            link.classList.toggle(
-                "active",
-                link.getAttribute("href") === "#" + sectionName
-            );
-
-        });
-
     }
 
 
     // 6. HANDLE ALL NAVIGATION BUTTONS AND LINKS
 
-    document.addEventListener("click", function (event) {
+    var navigationLinks = document.querySelectorAll(
+        "[data-page], .logo-link"
+    );
 
-        var clickedElement = event.target.closest(
-            "[data-page], a[href^='#']"
-        );
+    navigationLinks.forEach(function (link) {
 
-        if (!clickedElement) return;
-
-        var sectionName = clickedElement.getAttribute("data-page");
-
-        if (!sectionName) {
-
-            var href = clickedElement.getAttribute("href");
-
-            sectionName = href.substring(1);
-
-        }
-
-        if (document.getElementById(sectionName)) {
+        link.addEventListener("click", function (event) {
 
             event.preventDefault();
 
+            var sectionName = link.getAttribute("data-page");
+
+            // Logo should navigate to Home
+            if (link.classList.contains("logo-link")) {
+                sectionName = "home";
+            }
+
             navigateToSection(sectionName, true);
 
-        }
+        });
 
     });
 
