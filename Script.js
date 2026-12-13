@@ -6,9 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var mobileMenu = document.getElementById("mobileMenu");
     var menuButton = document.querySelector(".menu-button");
 
-    var navigationLinks = document.querySelectorAll(
-        'nav a, #mobileMenu a, footer a, .hero-buttons a'
-    );
+    // Get ALL navigation buttons and links
+    var navigationLinks = document.querySelectorAll("[data-page]");
 
 
     // 2. MOBILE MENU FUNCTION
@@ -61,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         closeMenu();
 
-        // Highlight active navigation link
+        // Highlight active navigation button
 
         updateActiveLink(sectionName);
 
@@ -74,9 +73,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navigationLinks.forEach(function (link) {
 
-            var linkSection = link.getAttribute("href");
+            var linkSection = link.getAttribute("data-page");
 
-            if (linkSection === "#" + sectionName) {
+            if (!linkSection) {
+                linkSection = link.getAttribute("href");
+                linkSection = linkSection ? linkSection.substring(1) : "";
+            }
+
+            if (linkSection === sectionName) {
                 link.classList.add("active");
             } else {
                 link.classList.remove("active");
@@ -87,27 +91,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 6. NAVIGATION LINK CLICK EVENTS
+    // 6. NAVIGATION CLICK EVENTS
 
     navigationLinks.forEach(function (link) {
 
         link.addEventListener("click", function (event) {
 
-            var target = this.getAttribute("href");
+            var sectionName = this.getAttribute("data-page");
 
-            // Only handle internal section links
+            // Support normal anchor links too
 
-            if (target && target.startsWith("#")) {
+            if (!sectionName) {
 
-                var sectionName = target.substring(1);
+                var target = this.getAttribute("href");
 
-                if (document.getElementById(sectionName)) {
-
-                    event.preventDefault();
-
-                    navigateToSection(sectionName, true);
-
+                if (target && target.startsWith("#")) {
+                    sectionName = target.substring(1);
                 }
+
+            }
+
+            if (sectionName && document.getElementById(sectionName)) {
+
+                event.preventDefault();
+
+                navigateToSection(sectionName, true);
 
             }
 
