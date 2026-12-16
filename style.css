@@ -1,3 +1,4 @@
+
 /* GENERAL */
 
 html {
@@ -63,7 +64,9 @@ header {
     transform: scale(1.04);
 }
 
-/* Desktop navigation links */
+
+/* DESKTOP NAVIGATION */
+
 header nav {
     display: flex;
     align-items: center;
@@ -111,6 +114,9 @@ header nav a.active {
     color: #42659A;
 }
 
+
+/* MOBILE MENU BUTTON */
+
 .menu-button {
     display: none;
     background: none;
@@ -121,6 +127,7 @@ header nav a.active {
     padding: 8px;
     line-height: 1;
 }
+
 
 /* MOBILE MENU */
 
@@ -143,7 +150,7 @@ header nav a.active {
     display: block;
 }
 
-#mobileMenu button {
+#mobileMenu a {
     display: block;
     width: 100%;
     padding: 14px;
@@ -156,12 +163,14 @@ header nav a.active {
     font-weight: bold;
     cursor: pointer;
     border-radius: 4px;
+    text-decoration: none;
 }
 
-#mobileMenu button:hover,
-#mobileMenu button.active {
+#mobileMenu a:hover,
+#mobileMenu a.active {
     background: #EDF6FD;
 }
+
 
 /* ONE PAGE LAYOUT */
 
@@ -172,6 +181,10 @@ header nav a.active {
 
 .page.active {
     display: block;
+}
+
+section[id] {
+    scroll-margin-top: 95px;
 }
 
 
@@ -197,6 +210,7 @@ header nav a.active {
 }
 
 .hero .arabic {
+    display: block;
     color: var(--sand);
     font-size: 25px;
     text-align: right;
@@ -210,6 +224,9 @@ header nav a.active {
     color: #E6EEFF;
 }
 
+
+/* HERO BUTTONS */
+
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -217,6 +234,7 @@ header nav a.active {
 }
 
 .main-button {
+    display: inline-block;
     background: var(--sand);
     color: var(--navy);
     padding: 14px 24px;
@@ -226,6 +244,8 @@ header nav a.active {
     font-weight: bold;
     cursor: pointer;
     margin: 15px 10px 15px 0;
+    text-decoration: none;
+    text-align: center;
     transition: all 0.3s ease;
 }
 
@@ -272,7 +292,7 @@ header nav a.active {
 
 .section {
     padding: 65px 8%;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 95px;
 }
 
 .section-title {
@@ -333,12 +353,14 @@ header nav a.active {
     width: 100%;
     height: 400px;
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .about-image img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     transition: transform 0.5s ease;
 }
 
@@ -383,9 +405,11 @@ header nav a.active {
     width: 100%;
     height: 480px;
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .leader-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -513,7 +537,8 @@ footer a {
     transition: color 0.3s ease;
 }
 
-footer a:hover {
+footer a:hover,
+footer a.active {
     color: var(--blue);
 }
 
@@ -529,6 +554,7 @@ footer a:hover {
 /* ANIMATIONS */
 
 @keyframes heroAppear {
+
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -538,6 +564,7 @@ footer a:hover {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 
@@ -550,6 +577,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -557,12 +585,17 @@ a:focus-visible {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+
 }
 
 
-/* TABLET */
+/* TABLET AND SMALL LAPTOP */
 
 @media (max-width: 850px) {
+
+    header {
+        padding: 10px 5%;
+    }
 
     header nav {
         display: none;
@@ -582,6 +615,19 @@ a:focus-visible {
 
     .hero {
         min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .two-columns,
+    .leadership-container {
+        gap: 25px;
+    }
+
+    .leader-details {
+        padding: 30px;
     }
 
 }
@@ -605,6 +651,10 @@ a:focus-visible {
     .logo {
         width: 135px;
         height: 52px;
+    }
+
+    .menu-button {
+        font-size: 26px;
     }
 
     #mobileMenu {
@@ -638,6 +688,12 @@ a:focus-visible {
 
     .hero .arabic {
         font-size: 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
     }
 
     .main-button {
@@ -690,6 +746,10 @@ a:focus-visible {
 
 @media (max-width: 360px) {
 
+    .logo {
+        width: 120px;
+    }
+
     .hero h1 {
         font-size: 28px;
     }
@@ -700,6 +760,20 @@ a:focus-visible {
 
     .main-button {
         padding: 12px 16px;
+    }
+
+}
+
+
+/* LARGE SCREEN */
+
+@media (min-width: 1400px) {
+
+    .hero,
+    .section,
+    footer {
+        padding-left: max(8%, calc((100% - 1400px) / 2));
+        padding-right: max(8%, calc((100% - 1400px) / 2));
     }
 
 }
