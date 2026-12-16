@@ -1,102 +1,289 @@
-/* Future Academies: reliable section navigation and mobile menu */
+
+/* Future Academies: Responsive Navigation */
+
+/* WAIT FOR HTML TO LOAD */
+
 document.addEventListener("DOMContentLoaded", function () {
+
     const mobileMenu = document.getElementById("mobileMenu");
     const menuButton = document.querySelector(".menu-button");
-    const validSections = ["home", "schools", "about", "values", "leadership", "contact-info"];
+
+    const validSections = [
+        "home",
+        "schools",
+        "about",
+        "values",
+        "leadership",
+        "contact-info"
+    ];
+
+
+    /* MOBILE MENU OPEN / CLOSE */
 
     function setMenuOpen(open) {
+
         if (!mobileMenu || !menuButton) return;
+
         mobileMenu.classList.toggle("show", open);
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        menuButton.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu"
+        );
+
         menuButton.textContent = open ? "×" : "☰";
+
     }
+
+
+    /* ACTIVE NAVIGATION LINK */
 
     function updateActiveLink(sectionName) {
-        const activeName = sectionName === "values" ? "about" : sectionName;
+
+        const activeName =
+            sectionName === "values" ? "about" : sectionName;
+
         document.querySelectorAll("[data-page]").forEach(function (item) {
-            item.classList.toggle("active", item.getAttribute("data-page") === activeName);
+
+            item.classList.toggle(
+                "active",
+                item.getAttribute("data-page") === activeName
+            );
+
         });
+
     }
 
-    function navigateToSection(sectionName, addHistory) {
+
+    /* NAVIGATION FUNCTION */
+
+    function navigateToSection(sectionName, addHistory = true) {
+
         if (!validSections.includes(sectionName)) return;
+
         const section = document.getElementById(sectionName);
+
         if (!section) return;
 
+
+        /* UPDATE URL */
+
         if (addHistory && location.hash !== "#" + sectionName) {
-            history.pushState({ section: sectionName }, "", "#" + sectionName);
+
+            history.pushState(
+                { section: sectionName },
+                "",
+                "#" + sectionName
+            );
+
         }
-        section.scrollIntoView({ behavior: "smooth", block: "start" });
-        setMenuOpen(false);
-        updateActiveLink(sectionName);
-    }
 
-    if (menuButton && mobileMenu) {
-        menuButton.addEventListener("click", function () {
-            setMenuOpen(!mobileMenu.classList.contains("show"));
+
+        /* SCROLL TO SECTION */
+
+        section.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
         });
+
+
+        /* CLOSE MOBILE MENU */
+
+        setMenuOpen(false);
+
+
+        /* UPDATE ACTIVE LINK */
+
+        updateActiveLink(sectionName);
+
     }
 
-    // Works with header links, mobile links, footer links and hero buttons.
+
+    /* MOBILE MENU BUTTON */
+
+    if (menuButton) {
+
+        menuButton.addEventListener("click", function () {
+
+            const isOpen = mobileMenu.classList.contains("show");
+
+            setMenuOpen(!isOpen);
+
+        });
+
+    }
+
+
+    /* ALL NAVIGATION LINKS */
+
     document.addEventListener("click", function (event) {
-        const control = event.target.closest("[data-page], .logo-link");
+
+        const control = event.target.closest(
+            "[data-page], .logo-link"
+        );
+
         if (!control) return;
 
+
+        /* DETERMINE SELECTED SECTION */
+
         const sectionName = control.classList.contains("logo-link")
+
             ? "home"
+
             : control.getAttribute("data-page");
+
+
         if (!sectionName) return;
 
+
         event.preventDefault();
+
         navigateToSection(sectionName, true);
+
     });
 
-    // Close the mobile menu after clicking outside it or pressing Escape.
+
+    /* CLOSE MENU WHEN CLICKING OUTSIDE */
+
     document.addEventListener("click", function (event) {
-        if (mobileMenu && menuButton && mobileMenu.classList.contains("show") &&
-            !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+
+        if (!mobileMenu || !menuButton) return;
+
+        if (
+
+            mobileMenu.classList.contains("show") &&
+
+            !mobileMenu.contains(event.target) &&
+
+            !menuButton.contains(event.target)
+
+        ) {
+
             setMenuOpen(false);
+
         }
+
     });
+
+
+    /* CLOSE MENU USING ESCAPE KEY */
+
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") setMenuOpen(false);
+
+        if (event.key === "Escape") {
+
+            setMenuOpen(false);
+
+        }
+
     });
 
-    // Browser Back/Forward support.
+
+    /* BROWSER BACK AND FORWARD */
+
     window.addEventListener("popstate", function () {
+
         const sectionName = location.hash.slice(1) || "home";
+
         navigateToSection(sectionName, false);
+
     });
 
-    // Open the section in the URL on initial load.
-    const initialSection = location.hash.slice(1) || "home";
-    if (validSections.includes(initialSection) && document.getElementById(initialSection)) {
-        window.setTimeout(function () {
-            document.getElementById(initialSection).scrollIntoView({ behavior: "auto", block: "start" });
+
+    /* INITIAL PAGE LOAD */
+
+    function loadInitialSection() {
+
+        const initialSection = location.hash.slice(1) || "home";
+
+        if (
+
+            validSections.includes(initialSection) &&
+
+            document.getElementById(initialSection)
+
+        ) {
+
+            const section = document.getElementById(initialSection);
+
+            section.scrollIntoView({
+
+                behavior: "auto",
+
+                block: "start"
+
+            });
+
             updateActiveLink(initialSection);
-        }, 80);
-    } else {
-        updateActiveLink("home");
+
+        } else {
+
+            updateActiveLink("home");
+
+        }
+
     }
 
-    // Close the mobile menu if the viewport returns to desktop width.
+    loadInitialSection();
+
+
+    /* CLOSE MOBILE MENU WHEN SCREEN BECOMES DESKTOP */
+
     window.addEventListener("resize", function () {
-        if (window.innerWidth > 850) setMenuOpen(false);
+
+        if (window.innerWidth > 850) {
+
+            setMenuOpen(false);
+
+        }
+
     });
 
-    // Update the active navigation item while scrolling.
+
+    /* UPDATE ACTIVE NAVIGATION WHILE SCROLLING */
+
     let ticking = false;
+
     window.addEventListener("scroll", function () {
+
         if (ticking) return;
+
         ticking = true;
+
         window.requestAnimationFrame(function () {
+
             let currentSection = "home";
-            document.querySelectorAll("main section[id]").forEach(function (section) {
-                if (section.getBoundingClientRect().top <= 150) currentSection = section.id;
-            });
+
+            document.querySelectorAll("main section[id]").forEach(
+
+                function (section) {
+
+                    if (section.getBoundingClientRect().top <= 150) {
+
+                        currentSection = section.id;
+
+                    }
+
+                }
+
+            );
+
             updateActiveLink(currentSection);
+
             ticking = false;
+
         });
+
     }, { passive: true });
+
+
 });
