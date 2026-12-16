@@ -1,197 +1,102 @@
-
+/* Future Academies: reliable section navigation and mobile menu */
 document.addEventListener("DOMContentLoaded", function () {
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuButton = document.querySelector(".menu-button");
+    const validSections = ["home", "schools", "about", "values", "leadership", "contact-info"];
 
-    // ELEMENTS
-
-    var mobileMenu = document.getElementById("mobileMenu");
-    var menuButton = document.querySelector(".menu-button");
-
-
-    // MOBILE MENU
-
-    window.toggleMenu = function () {
-
-        if (!mobileMenu) return;
-
-        var isOpen = mobileMenu.classList.toggle("show");
-
-        if (menuButton) {
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-        }
-
-    };
-
-
-    window.closeMenu = function () {
-
-        if (mobileMenu) {
-            mobileMenu.classList.remove("show");
-        }
-
-        if (menuButton) {
-            menuButton.setAttribute("aria-expanded", "false");
-        }
-
-    };
-
-
-    // NAVIGATION
-
-    function navigateToSection(sectionName) {
-
-        var section = document.getElementById(sectionName);
-
-        if (section) {
-
-            section.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-            // UPDATE URL
-            history.pushState(null, "", "#" + sectionName);
-
-            // CLOSE MOBILE MENU
-            closeMenu();
-
-            // UPDATE ACTIVE BUTTON
-            updateActiveLink(sectionName);
-
-        }
-
+    function setMenuOpen(open) {
+        if (!mobileMenu || !menuButton) return;
+        mobileMenu.classList.toggle("show", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        menuButton.textContent = open ? "×" : "☰";
     }
-
-
-    // ACTIVE NAVIGATION
 
     function updateActiveLink(sectionName) {
-
-        // Values section uses the About navigation button
-        if (sectionName === "values") {
-            sectionName = "about";
-        }
-
-        document.querySelectorAll("[data-page]").forEach(function (button) {
-
-            button.classList.toggle(
-                "active",
-                button.getAttribute("data-page") === sectionName
-            );
-
+        const activeName = sectionName === "values" ? "about" : sectionName;
+        document.querySelectorAll("[data-page]").forEach(function (item) {
+            item.classList.toggle("active", item.getAttribute("data-page") === activeName);
         });
-
     }
 
+    function navigateToSection(sectionName, addHistory) {
+        if (!validSections.includes(sectionName)) return;
+        const section = document.getElementById(sectionName);
+        if (!section) return;
 
-    // ALL BUTTONS AND LINKS
-
-    document.addEventListener("click", function (event) {
-
-        var link = event.target.closest("[data-page], .logo-link");
-
-        if (!link) {
-            return;
+        if (addHistory && location.hash !== "#" + sectionName) {
+            history.pushState({ section: sectionName }, "", "#" + sectionName);
         }
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+        setMenuOpen(false);
+        updateActiveLink(sectionName);
+    }
+
+    if (menuButton && mobileMenu) {
+        menuButton.addEventListener("click", function () {
+            setMenuOpen(!mobileMenu.classList.contains("show"));
+        });
+    }
+
+    // Works with header links, mobile links, footer links and hero buttons.
+    document.addEventListener("click", function (event) {
+        const control = event.target.closest("[data-page], .logo-link");
+        if (!control) return;
+
+        const sectionName = control.classList.contains("logo-link")
+            ? "home"
+            : control.getAttribute("data-page");
+        if (!sectionName) return;
 
         event.preventDefault();
-
-        var sectionName = link.getAttribute("data-page");
-
-        // LOGO GOES TO HOME
-        if (link.classList.contains("logo-link")) {
-            sectionName = "home";
-        }
-
-        navigateToSection(sectionName);
-
+        navigateToSection(sectionName, true);
     });
 
-
-    // CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
-
+    // Close the mobile menu after clicking outside it or pressing Escape.
     document.addEventListener("click", function (event) {
-
-        if (
-            mobileMenu &&
-            menuButton &&
-            !mobileMenu.contains(event.target) &&
-            !menuButton.contains(event.target)
-        ) {
-
-            closeMenu();
-
+        if (mobileMenu && menuButton && mobileMenu.classList.contains("show") &&
+            !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+            setMenuOpen(false);
         }
-
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenuOpen(false);
     });
 
-
-    // BROWSER BACK AND FORWARD
-
+    // Browser Back/Forward support.
     window.addEventListener("popstate", function () {
-
-        var sectionName = location.hash.substring(1) || "home";
-
-        var section = document.getElementById(sectionName);
-
-        if (section) {
-
-            section.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-            updateActiveLink(sectionName);
-
-        }
-
+        const sectionName = location.hash.slice(1) || "home";
+        navigateToSection(sectionName, false);
     });
 
-
-    // OPEN SECTION WHEN WEBSITE LOADS
-
-    var initialSection = location.hash.substring(1) || "home";
-
-    var section = document.getElementById(initialSection);
-
-    if (section) {
-
-        setTimeout(function () {
-
-            section.scrollIntoView({
-                behavior: "auto",
-                block: "start"
-            });
-
+    // Open the section in the URL on initial load.
+    const initialSection = location.hash.slice(1) || "home";
+    if (validSections.includes(initialSection) && document.getElementById(initialSection)) {
+        window.setTimeout(function () {
+            document.getElementById(initialSection).scrollIntoView({ behavior: "auto", block: "start" });
             updateActiveLink(initialSection);
-
-        }, 100);
-
+        }, 80);
+    } else {
+        updateActiveLink("home");
     }
 
+    // Close the mobile menu if the viewport returns to desktop width.
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 850) setMenuOpen(false);
+    });
 
-    // UPDATE ACTIVE BUTTON WHILE SCROLLING
-
+    // Update the active navigation item while scrolling.
+    let ticking = false;
     window.addEventListener("scroll", function () {
-
-        var sections = document.querySelectorAll(
-            "#home, #about, #values, #schools, #leadership, #contact-info"
-        );
-
-        var currentSection = "home";
-
-        sections.forEach(function (section) {
-
-            if (section.getBoundingClientRect().top <= 150) {
-
-                currentSection = section.id;
-
-            }
-
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+            let currentSection = "home";
+            document.querySelectorAll("main section[id]").forEach(function (section) {
+                if (section.getBoundingClientRect().top <= 150) currentSection = section.id;
+            });
+            updateActiveLink(currentSection);
+            ticking = false;
         });
-
-        updateActiveLink(currentSection);
-
     }, { passive: true });
-
-
 });
